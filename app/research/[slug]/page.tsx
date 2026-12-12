@@ -14,6 +14,39 @@ const researchDetail: Record<string, {
   result: string;
   next: string;
 }> = {
+"breakouts-and-hindsight": {
+  "why": "A chart makes it easy to pick the right contract after the move. A system has to choose before it happens.",
+  "observation": "Across 533 NIFTY sessions, 525 had eligible observations. In 441 of those sessions at least one option rose 30% within ten minutes. This scan used later highs.",
+  "hypothesis": "The tested breakouts could capture enough of these moves to cover costs.",
+  "method": [
+    "Scan historical prices for moves that occurred.",
+    "Replay the rules using information available at the decision time.",
+    "Apply a two-point cost per trade and compare time periods."
+  ],
+  "boundaries": [
+    "Exploratory Sentinel replay of historical minute bars. No live fills or untouched holdout.",
+    "The comparisons overlap and do not establish future performance."
+  ],
+  "result": "All 252 baseline scorecard rows averaged a loss after costs. Only one of 108 retest rows finished slightly positive overall. It lost ground in 2024–25 and gained in 2026. We rejected it for deployment.",
+  "next": "Test a fixed rule on unseen sessions."
+},
+"opening-move-giveback": {
+  "why": "An exit rule can look convincing if we count only entries that reached a milestone.",
+  "observation": "Of 518 simulated entries, 274 reached a 20-point premium gain before the stop. In 144 of those cases the minute closed below that milestone.",
+  "hypothesis": "A stepped exit after the milestone would make the full rule viable after costs.",
+  "method": [
+    "Track every scored entry in the opening replay.",
+    "Separate a price touch from a minute close.",
+    "Compare exits after the milestone, then restore all 518 entries."
+  ],
+  "boundaries": [
+    "Exploratory Sentinel replay of historical minute bars. No live fills or untouched holdout.",
+    "The comparisons overlap and do not establish future performance."
+  ],
+  "result": "Among the 274 entries that reached the milestone, 86 ended in loss under the original exit and two under the stepped exit. Across all 518, the stepped rule still averaged a loss of 0.90 premium points per entry after modeled costs. We rejected the full rule for deployment.",
+  "next": "Evaluate entry quality separately from exit protection."
+},
+
   "opening-session-market-structure": {
     why: "The first minutes of a session can contain sharp repricing, but a useful explanation needs to separate genuine structural diffusion from hindsight storytelling.",
     observation: "Early movement appears alongside changing constituent breadth, derivatives behavior and option microstructure. The public question is whether those interactions recur before the outcome is known.",
