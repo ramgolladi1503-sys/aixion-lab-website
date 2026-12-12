@@ -67,7 +67,7 @@ export const systems: SystemRecord[] = [
     domain: "Data · operational analytics · visualization",
     state: "BUILDING",
     currentGate: "Public case-study evidence",
-    currentFocus: "Algotradify: candidate truth, readiness, replay, outcomes and execution-safety views.",
+    currentFocus: "Replay, outcomes and the evidence available at decision time.",
     nextGate: "Deepen outcome analysis while preserving decision context and evidence boundaries.",
     accent: "peach",
     competencies: ["Data analysis", "FastAPI", "React", "Replay analytics", "Visualization", "Decision support"],

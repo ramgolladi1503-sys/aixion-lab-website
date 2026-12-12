@@ -1,11 +1,17 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "export",
+  ...(process.env.NODE_ENV === "development"
+    ? {
+        async rewrites() {
+          return {
+            beforeFiles: [{ source: "/", destination: "/redesign/index.html" }],
+            afterFiles: [],
+            fallback: [],
+          };
+        },
+      }
+    : { output: "export" }),
   devIndicators: false,
-  images: {
-    // Static hosting cannot run the Next.js Image Optimization API.
-    unoptimized: true,
-  },
+  images: { unoptimized: true },
 };
-
 export default nextConfig;

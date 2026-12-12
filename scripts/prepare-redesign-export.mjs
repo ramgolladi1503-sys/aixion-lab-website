@@ -30,7 +30,7 @@ const descriptions = new Map([
   ["research.html", "Research questions, current states and evidence boundaries from Aixion Lab."],
   ["journey.html", "Follow the engineering progression from quality engineering to autonomous systems."],
   ["pulse.html", "A dated snapshot of project states, current focus and next gates at Aixion Lab."],
-  ["resume.html", "Career snapshot and engineering experience from Ram Golladi."],
+  ["resume.html", "Ram Golladi, founder of Aixion Lab. Explore his work on TradeBot Sentinel, Android agent approvals and quality engineering."],
 ]);
 
 const availableFiles = new Set(await readdir(sourceRoot));
@@ -83,6 +83,7 @@ for (const [fileName, route] of pages) {
   const canonical = `https://aixionlab.com${route === "/" ? "/" : route}`;
   html = upsertMeta(html, "description", description);
   html = upsertCanonical(html, canonical);
+  html = html.replace("</head>", `<meta property="og:type" content="website"><meta property="og:title" content="${titleFrom(html).replaceAll(String.fromCharCode(34), "&quot;")}"><meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="https://aixionlab.com/lab/lab.webp"><meta name="twitter:card" content="summary_large_image"></head>`);
 
   const outputPath = route === "/" ? join(exportRoot, "index.html") : join(exportRoot, `${route.slice(1)}.html`);
   await writeFileWithParents(outputPath, html);

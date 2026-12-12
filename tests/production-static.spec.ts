@@ -130,12 +130,12 @@ test("primary-page internal links and redesign assets resolve", async ({ page, r
   }
 });
 
-test("locked homepage and Lab content remain intact, and the secondary footer aligns to the page gutter", async ({ page }, testInfo) => {
+test("cinematic homepage and Lab content remain intact, and the secondary footer aligns to the page gutter", async ({ page }, testInfo) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  const shuffler = page.locator("#shuffler_stage");
-  await expect(shuffler).toBeAttached();
-  await expect(shuffler.locator(".card_item")).toHaveCount(6);
-  await expect(shuffler).toHaveClass(/animating/);
+  await expect(page.locator("main h1")).toContainText("We engineer");
+  await expect(page.locator("#track button")).toHaveCount(6);
+  await expect(page.locator(".brand .symbol")).toBeAttached();
+  await expect(page.locator('a[href="/resume"]')).toBeAttached();
   await expect(page.locator(".mode-toggle, .header-menu-pill")).toHaveCount(0);
   await expect(page.locator("footer.site-footer")).toHaveCount(0);
 

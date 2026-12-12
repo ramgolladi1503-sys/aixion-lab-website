@@ -10,7 +10,7 @@
     "visual": "playwright test"
   },
   "dependencies": {
-    "next": "latest",
+    "next": "16.5.1",
     "react": "latest",
     "react-dom": "latest"
   },
