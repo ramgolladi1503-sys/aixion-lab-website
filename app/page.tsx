@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   const tradebot = systems.find((system) => system.slug === "tradebot");
   const controlCore = systems.find((system) => system.slug === "control-core");
-  const rejected = researchNotes.find((note) => note.slug === "mean-reversion-candidate");
+  const rejected = researchNotes.find((note) => note.slug === "breakouts-and-hindsight");
 
   return (
     <>
@@ -91,11 +91,12 @@ export default function HomePage() {
           <Image src="/images/aixion-editorial/research-desk.jpg" alt="Annotated research notes and a chart on a desk." fill sizes="(max-width: 760px) 100vw, 48vw" />
         </div>
         <div className="home-finding__copy" data-reveal>
-          <p className="eyebrow">A RESEARCH DECISION, KEPT IN THE RECORD</p>
-          <h2 id="home-finding-title">Some of the most useful results are the ones that stop a claim.</h2>
-          <p>The mean-reversion candidate did not retain sufficient support after its validation boundary. It remains marked rejected, so a weak result is not quietly recast as a success.</p>
+          <p className="eyebrow">SENTINEL / 533 HISTORICAL SESSIONS</p>
+          <h2 id="home-finding-title">The move was easy to see afterwards.</h2>
+          <p>We found sharp option price rises in 441 of 525 eligible sessions. Could our software spot them in time? Every baseline breakout rule we tested lost money on average after modeled costs.</p>
           {rejected ? <p className="home-finding__state"><StateTag state={rejected.state} /><span>{rejected.title}</span></p> : null}
-          <EditorialLink href={rejected ? `/research/${rejected.slug}` : "/research"}>Read the research note</EditorialLink>
+          <EditorialLink href={rejected ? `/research/${rejected.slug}` : "/research"}>Read the breakout study</EditorialLink>
+          <p><EditorialLink href="/research/opening-move-giveback">Second study · What did the winners hide?</EditorialLink></p>
         </div>
       </section>
 
