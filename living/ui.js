@@ -427,7 +427,7 @@ for (const [id, el] of pages) {
     if (id === "governance" && i === 2)
       n.insertAdjacentHTML(
         "beforeend",
-        '<a href="#control">Review a change →</a>',
+        '<a href="/systems/control-core#demo">Open Control Tower →</a>',
       );
     if (i && !n.querySelector("small")) {
       const tag = document.createElement("small");
@@ -663,7 +663,7 @@ function act(id, v) {
       "A software agent wants to apply a proposed update. Choose whether to approve it. The demo records your choice locally and executes nothing.",
       button("approve", "Approve change") +
         button("deny", "Deny request") +
-        '<a href="#governance">Explore Control Core</a>',
+        '<a href="/systems/control-core#demo">Open full Control Tower demo →</a><a href="#governance">Explore Control Core</a>',
     );
     return;
   }

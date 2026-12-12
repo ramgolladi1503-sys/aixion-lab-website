@@ -24,6 +24,7 @@ const pages = new Map([
 ]);
 
 const descriptions = new Map([
+  ["systems-control-core.html", "Review a coding agent’s proposed edit, test permissions and explore the Android approval flow in the Aixion Control Tower simulation."],
   ["index.html", "Aixion Lab builds applied engineering systems across software, automation, data and research."],
   ["about.html", "Meet Ram Golladi and the engineering practice behind Aixion Lab."],
   ["work.html", "Explore Aixion Lab projects in market intelligence, governed automation and decision support."],

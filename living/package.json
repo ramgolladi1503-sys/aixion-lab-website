@@ -1,5 +1,5 @@
 {
  "private":true,
- "scripts":{"build":"esbuild ui.js --bundle --minify --outfile=../public/lab/app.js"},
+ "scripts":{"build":"esbuild ui.js --bundle --minify --outfile=../public/lab/app.js && esbuild tower.js --bundle --minify --outfile=../public/lab/tower.js"},
  "devDependencies":{"esbuild":"0.25.5","three":"0.160.1"}
 }

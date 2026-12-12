@@ -1,1603 +1,208 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aixion Control Core — Aixion Lab</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Padauk:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./kirifuda.css">
-  <link rel="stylesheet" href="./kirifuda_theme_dark.css">
-  <link rel="stylesheet" href="./aixion_content.css">
-  <style id="subpage-refined-css">
-
-    /* ==========================================================================
-       AIXION x KIRIFUDA MASTER PURE-TYPOGRAPHIC STYLES
-       - Zero Image Dependencies (All images removed for crisp minimal aesthetics)
-       - Full Text Alignment & Justification
-       - Single-Line Status Badges & Action CTAs
-       - Elimination of all numbering traces
-       ========================================================================== */
-
-    html {
-      overflow-y: scroll !important;
-      overflow-x: hidden !important;
-    }
-    body {
-      overflow-x: hidden !important;
-      position: relative !important;
-      font-family: 'Padauk', sans-serif !important;
-      color: #e0e0e0 !important;
-      background-color: #070709 !important;
-    }
-
-    /* 1. HIDE ALL IMAGES, BROKEN BOXES & RESIDUAL NUMBERING */
-    img,
-    .editorial-hero__image,
-    .work-story__image,
-    .work-support__image,
-    .image-story__media,
-    .story-index,
-    .signal-line__index,
-    .signal-line__node,
-    .site-menu__number,
-    .image-story__number,
-    .home-work__index,
-    .journey-spectrum__active-index,
-    .journey-spectrum__number,
-    .journey-spectrum__dot {
-      display: none !important;
-    }
-
-    /* 2. SUBPAGE HERO (Clean Editorial Layout) */
-    .editorial-hero {
-      padding: 140px 4vw 60px !important;
-      max-width: 1440px !important;
-      margin: 0 auto !important;
-    }
-    .editorial-hero__content {
-      max-width: 1000px !important;
-    }
-    .editorial-hero__content h1 {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: clamp(48px, 8vw, 110px) !important;
-      font-weight: 700 !important;
-      letter-spacing: -1.5px !important;
-      line-height: 0.95 !important;
-      text-transform: uppercase !important;
-      margin: 0 0 24px !important;
-      color: #ffffff !important;
-    }
-    .editorial-hero__copy {
-      font-family: 'Padauk', sans-serif !important;
-      font-size: clamp(16px, 1.8vw, 22px) !important;
-      line-height: 1.65 !important;
-      color: #aaaaaa !important;
-      max-width: 900px !important;
-      margin-bottom: 32px !important;
-      text-align: justify !important;
-      text-justify: inter-word !important;
-    }
-    .editorial-hero__actions {
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      gap: 20px !important;
-      margin-top: 30px !important;
-    }
-    .editorial-hero__actions .button,
-    .editorial-hero__actions .button-secondary,
-    .editorial-hero__actions a {
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      padding: 14px 28px !important;
-      border: 1px solid #ffffff !important;
-      background: transparent !important;
-      color: #ffffff !important;
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 13px !important;
-      letter-spacing: 2px !important;
-      text-transform: uppercase !important;
-      text-decoration: none !important;
-      line-height: 1 !important;
-      white-space: nowrap !important;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    }
-    .editorial-hero__actions .button:hover,
-    .editorial-hero__actions .button-secondary:hover,
-    .editorial-hero__actions a:hover {
-      background: #ffffff !important;
-      color: #000000 !important;
-    }
-
-    /* 3. PARAGRAPHS & EDITORIAL BODY JUSTIFICATION */
-    p,    .editorial-heading__copy,    .image-story__body p,
-    .chapter-copy p,
-    .work-story__copy p,
-    .detail-card p,
-    .content-card p {
-      text-align: justify !important;
-      text-justify: inter-word !important;
-      line-height: 1.75 !important;
-    }
-
-    /* Headings remain aligned left */
-    h1, h2, h3, h4, .eyebrow, dt {
-      text-align: left !important;
-    }
-
-    /* 4. WORK STORIES (Pure Typographic Presentation) */
-    .work-story, .work-story--reverse {
-      display: block !important;
-      width: 100% !important;
-      margin: 60px 0 !important;
-      padding: 48px !important;
-      border: 1px solid #202024 !important;
-      background: rgba(12, 12, 16, 0.6) !important;
-      box-sizing: border-box !important;
-      direction: ltr !important;
-    }
-    .work-story__copy {
-      max-width: 900px !important;
-    }
-    .work-story__copy h2 {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: clamp(32px, 4.5vw, 54px) !important;
-      line-height: 1.05 !important;
-      margin: 12px 0 20px !important;
-      color: #ffffff !important;
-      text-transform: uppercase !important;
-    }
-    .work-story__state {
-      display: inline-flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      gap: 14px !important;
-      margin: 16px 0 24px !important;
-    }
-    .work-story__state span:last-child {
-      font-family: 'Space Mono', monospace !important;
-      font-size: 13px !important;
-      color: #888888 !important;
-    }
-    .work-story dl {
-      display: grid !important;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
-      gap: 24px !important;
-      margin: 28px 0 !important;
-      padding: 24px 0 !important;
-      border-top: 1px solid #1c1c22 !important;
-      border-bottom: 1px solid #1c1c22 !important;
-    }
-    .work-story dt {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 11px !important;
-      letter-spacing: 2px !important;
-      color: #666666 !important;
-      text-transform: uppercase !important;
-      margin-bottom: 6px !important;
-    }
-    .work-story dd {
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 15px !important;
-      color: #cccccc !important;
-      margin: 0 !important;
-      line-height: 1.5 !important;
-    }
-
-    /* Work Support 2-Column Grid (Automation & Analytics Lab) */
-    .work-support__list {
-      display: grid !important;
-      grid-template-columns: 1fr 1fr !important;
-      gap: 32px !important;
-      margin: 60px 0 100px !important;
-    }
-    @media (max-width: 800px) {
-      .work-support__list {
-        grid-template-columns: 1fr !important;
-      }
-    }
-    .work-support__item {
-      border: 1px solid #202024 !important;
-      padding: 40px !important;
-      background: rgba(12, 12, 16, 0.6) !important;
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: space-between !important;
-      gap: 24px !important;
-    }
-    .work-support__title {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      margin-bottom: 8px !important;
-    }
-    .work-support__title h3 {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 28px !important;
-      margin: 0 !important;
-      color: #ffffff !important;
-      text-transform: uppercase !important;
-    }
-
-    /* 5. IMAGE STORY (about.html & subpages without images) */
-    .image-story, .image-story--reverse {
-      display: block !important;
-      margin: 60px 0 !important;
-      width: 100% !important;
-    }
-    .image-story__copy {
-      max-width: 900px !important;
-    }
-    .image-story__copy h2 {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: clamp(32px, 5vw, 64px) !important;
-      line-height: 1.05 !important;
-      margin: 16px 0 24px !important;
-      color: #ffffff !important;
-      text-transform: uppercase !important;
-    }
-
-    /* 6. SYSTEM FACTS (Current gate, Current focus, Next gate) */
-    .system-facts {
-      display: grid !important;
-      grid-template-columns: repeat(3, 1fr) !important;
-      gap: 24px !important;
-      margin: 40px 0 20px !important;
-      padding: 32px 0 !important;
-      border-top: 1px solid #282828 !important;
-      border-bottom: 1px solid #282828 !important;
-      width: 100% !important;
-    }
-    @media (max-width: 900px) {
-      .system-facts {
-        grid-template-columns: 1fr !important;
-        gap: 20px !important;
-      }
-    }
-    .system-facts div {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 8px !important;
-      padding-right: 20px !important;
-      border-right: 1px solid #1a1a1a !important;
-    }
-    .system-facts div:last-child {
-      border-right: none !important;
-    }
-    .system-facts dt {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 11px !important;
-      letter-spacing: 2px !important;
-      text-transform: uppercase !important;
-      color: #666666 !important;
-    }
-    .system-facts dd {
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 15px !important;
-      color: #ffffff !important;
-      margin: 0 !important;
-      line-height: 1.5 !important;
-      font-weight: 500 !important;
-    }
-
-    /* 7. CAREER STRIP (Tags/Badges) */
-    .career-strip {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      align-items: center !important;
-      gap: 16px !important;
-      padding: 24px 0 !important;
-      border-bottom: 1px solid #282828 !important;
-    }
-    .career-strip > span {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 11px !important;
-      letter-spacing: 2px !important;
-      color: #666666 !important;
-      text-transform: uppercase !important;
-      margin-right: 8px !important;
-    }
-    .career-strip div {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      gap: 8px !important;
-    }
-    .career-strip i {
-      font-style: normal !important;
-      font-family: 'Space Mono', monospace !important;
-      font-size: 11px !important;
-      color: #aaaaaa !important;
-      background: #111116 !important;
-      border: 1px solid #222228 !important;
-      padding: 5px 12px !important;
-      border-radius: 2px !important;
-      letter-spacing: 0.5px !important;
-    }
-
-    /* 8. SYSTEM SIGNAL FLOW (Horizontal Connected Pipeline) */
-    ol.signal-line {
-      display: flex !important;
-      flex-direction: row !important;
-      flex-wrap: wrap !important;
-      align-items: center !important;
-      list-style: none !important;
-      margin: 28px 0 60px !important;
-      padding: 0 !important;
-      gap: 16px !important;
-    }
-    ol.signal-line li {
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 12px !important;
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 14px !important;
-      letter-spacing: 1.5px !important;
-      text-transform: uppercase !important;
-      color: #ffffff !important;
-      background: #0d0d12 !important;
-      border: 1px solid #25252c !important;
-      padding: 10px 20px !important;
-      transition: all 0.3s ease !important;
-    }
-    ol.signal-line li::after {
-      content: '→' !important;
-      color: #444444 !important;
-      font-size: 14px !important;
-      margin-left: 8px !important;
-    }
-    ol.signal-line li:last-child::after {
-      display: none !important;
-    }
-    ol.signal-line li:hover {
-      border-color: #ffffff !important;
-      transform: translateY(-2px) !important;
-    }
-
-    /* 9. TIMELINE / MILESTONES (DATA / RESEARCH / LIVE) */
-    .system-timeline {
-      display: grid !important;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
-      gap: 20px !important;
-      margin: 30px 0 60px !important;
-    }
-    .system-timeline > div {
-      border: 1px solid #282828 !important;
-      padding: 24px 28px !important;
-      background: rgba(10, 10, 14, 0.7) !important;
-    }
-    .system-timeline span {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 12px !important;
-      letter-spacing: 2px !important;
-      color: #777777 !important;
-      text-transform: uppercase !important;
-      display: block !important;
-      margin-bottom: 8px !important;
-    }
-    .system-timeline strong {
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 15px !important;
-      color: #ffffff !important;
-      font-weight: 500 !important;
-      line-height: 1.5 !important;
-    }
-
-    /* 10. EVIDENCE ROWS & ACTIONS */
-    .evidence-list {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 16px !important;
-      margin: 36px 0 60px !important;
-    }
-    .evidence-row {
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      padding: 24px 28px !important;
-      border: 1px solid #282828 !important;
-      background: rgba(12, 12, 15, 0.8) !important;
-      gap: 24px !important;
-      flex-wrap: wrap !important;
-    }
-    .evidence-row > span {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 13px !important;
-      letter-spacing: 2px !important;
-      color: #888888 !important;
-      text-transform: uppercase !important;
-      min-width: 90px !important;
-    }
-    .evidence-row > strong {
-      flex: 1 !important;
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 16px !important;
-      font-weight: 500 !important;
-      color: #ffffff !important;
-      min-width: 260px !important;
-    }
-    .evidence-actions {
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      gap: 14px !important;
-    }
-    .evidence-trigger, .command-trigger {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 12px !important;
-      letter-spacing: 1.5px !important;
-      text-transform: uppercase !important;
-      color: #ffffff !important;
-      background: transparent !important;
-      border: 1px solid #444444 !important;
-      padding: 8px 16px !important;
-      cursor: pointer !important;
-      transition: all 0.25s ease !important;
-    }
-    .evidence-trigger:hover, .command-trigger:hover {
-      background: #ffffff !important;
-      color: #000000 !important;
-    }
-
-    /* 11. STATE TAGS & SINGLE-LINE CTA BADGES */
-    .state-tag {
-      display: inline-flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      padding: 6px 14px !important;
-      border: 1px solid #ffffff !important;
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 11px !important;
-      letter-spacing: 2px !important;
-      text-transform: uppercase !important;
-      color: #ffffff !important;
-      background: transparent !important;
-      line-height: 1 !important;
-      white-space: nowrap !important;
-    }
-    .state-building {
-      border-color: #ffffff !important;
-      color: #ffffff !important;
-    }
-    .state-rejected {
-      border-color: #ff5555 !important;
-      color: #ff5555 !important;
-    }
-    .state-validating {
-      border-color: #55ff99 !important;
-      color: #55ff99 !important;
-    }
-
-    .editorial-link {
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 8px !important;
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 13px !important;
-      letter-spacing: 2px !important;
-      text-transform: uppercase !important;
-      color: #ffffff !important;
-      text-decoration: none !important;
-      border-bottom: 1px solid #444444 !important;
-      padding-bottom: 4px !important;
-      line-height: 1 !important;
-      white-space: nowrap !important;
-      transition: all 0.3s ease !important;
-    }
-    .editorial-link:hover {
-      border-bottom-color: #ffffff !important;
-      color: #ffffff !important;
-    }
-    .editorial-link span {
-      display: inline-block !important;
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    }
-    .editorial-link:hover span {
-      transform: translate(3px, -3px) !important;
-    }
-
-    /* 12. JOURNEY SPECTRUM */
-    .journey-spectrum__rail {
-      display: flex !important;
-      flex-wrap: wrap !important;
-      align-items: center !important;
-      gap: 12px !important;
-      margin: 40px 0 !important;
-      padding-bottom: 24px !important;
-      border-bottom: 1px solid #282828 !important;
-    }
-    .journey-spectrum__stage {
-      display: inline-flex !important;
-      align-items: center !important;
-      padding: 12px 24px !important;
-      background: #0d0d12 !important;
-      border: 1px solid #222228 !important;
-      color: #aaaaaa !important;
-      cursor: pointer !important;
-      transition: all 0.3s ease !important;
-    }
-    .journey-spectrum__stage[aria-selected="true"],
-    .journey-spectrum__stage.active {
-      background: #ffffff !important;
-      color: #000000 !important;
-      border-color: #ffffff !important;
-    }
-    .journey-spectrum__name {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 13px !important;
-      letter-spacing: 2px !important;
-      text-transform: uppercase !important;
-    }
-    .journey-spectrum__panel {
-      padding: 40px 0 !important;
-    }
-
-    /* 13. PULSE CARDS */
-    .pulse-snapshot {
-      display: grid !important;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)) !important;
-      gap: 24px !important;
-      margin: 40px 0 80px !important;
-    }
-    .pulse-card {
-      border: 1px solid #282828 !important;
-      padding: 32px !important;
-      background: rgba(12, 12, 16, 0.8) !important;
-      display: flex !important;
-      flex-direction: column !important;
-      justify-content: space-between !important;
-      gap: 24px !important;
-    }
-    .pulse-card__state {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      padding-bottom: 20px !important;
-      border-bottom: 1px solid #202026 !important;
-    }
-    .pulse-card__state strong {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 20px !important;
-      color: #ffffff !important;
-      text-transform: uppercase !important;
-    }
-    .pulse-card__details {
-      display: grid !important;
-      grid-template-columns: 1fr 1fr !important;
-      gap: 16px !important;
-    }
-    .pulse-card__details dt {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 11px !important;
-      letter-spacing: 2px !important;
-      color: #666666 !important;
-      text-transform: uppercase !important;
-    }
-    .pulse-card__details dd {
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 14px !important;
-      color: #dddddd !important;
-      margin: 0 !important;
-    }
-
-    /* ==========================================================================
-       AUTHENTIC AIXION LAB 3-COLUMN FOOTER & CONTACT STYLES
-       Matches the exact layout, typography, and links from production aixionlab.com
-       ========================================================================== */
-
-    .site-footer {
-      background: #06080d !important;
-      border-top: 1px solid #1c2333 !important;
-      padding: 80px 4vw 40px !important;
-      margin-top: 100px !important;
-      font-family: 'Padauk', sans-serif !important;
-      color: #94a3b8 !important;
-      width: 100% !important;
-      box-sizing: border-box !important;
-      position: relative !important;
-      z-index: 10 !important;
-    }
-    .site-footer__main {
-      display: grid !important;
-      grid-template-columns: 2fr 1fr 1.5fr !important;
-      gap: 60px !important;
-      max-width: 1400px !important;
-      margin: 0 auto 60px !important;
-      align-items: start !important;
-    }
-    @media (max-width: 900px) {
-      .site-footer__main {
-        grid-template-columns: 1fr !important;
-        gap: 40px !important;
-      }
-    }
-    .site-footer__identity {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 12px !important;
-    }
-    .site-footer__eyebrow {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 13px !important;
-      letter-spacing: 3px !important;
-      color: #cbd5e1 !important;
-      text-transform: uppercase !important;
-      margin: 0 !important;
-    }
-    .site-footer__statement {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 24px !important;
-      color: #ffffff !important;
-      margin: 0 !important;
-      letter-spacing: 0.5px !important;
-    }
-    .site-footer__subline {
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 15px !important;
-      color: #64748b !important;
-      margin: 0 !important;
-      line-height: 1.6 !important;
-      max-width: 440px !important;
-    }
-
-    .site-footer__links {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 14px !important;
-    }
-    .site-footer__links a {
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 15px !important;
-      color: #94a3b8 !important;
-      text-decoration: none !important;
-      transition: color 0.25s ease !important;
-      width: fit-content !important;
-    }
-    .site-footer__links a:hover {
-      color: #ffffff !important;
-    }
-
-    .site-footer__contact {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 16px !important;
-    }
-    .site-footer__desc {
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 14px !important;
-      color: #64748b !important;
-    }
-    .site-footer__link {
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 15px !important;
-      color: #cbd5e1 !important;
-      text-decoration: none !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 6px !important;
-      transition: color 0.25s ease !important;
-      width: fit-content !important;
-    }
-    .site-footer__link:hover {
-      color: #ffffff !important;
-    }
-    .site-footer__link .arrow {
-      font-size: 14px !important;
-      transition: transform 0.25s ease !important;
-    }
-    .site-footer__link:hover .arrow {
-      transform: translate(2px, -2px) !important;
-    }
-
-    .site-footer__base {
-      display: flex !important;
-      justify-content: space-between !important;
-      align-items: center !important;
-      flex-wrap: wrap !important;
-      gap: 20px !important;
-      padding-top: 32px !important;
-      border-top: 1px solid #141c2c !important;
-      max-width: 1400px !important;
-      margin: 0 auto !important;
-      font-size: 12px !important;
-      color: #475569 !important;
-      font-family: 'Space Mono', monospace !important;
-    }
-    .site-footer__badge {
-      letter-spacing: 1px !important;
-    }
-    .site-footer__copy {
-      color: #64748b !important;
-    }
-    .site-footer__process {
-      color: #64748b !important;
-      display: flex !important;
-      gap: 8px !important;
-      align-items: center !important;
-    }
-    .site-footer__process i {
-      font-style: normal !important;
-      color: #334155 !important;
-    }
-
-    /* Contact Section / Contact List Alignment (about.html) */
-    .contact-layout {
-      margin: 80px 0 !important;
-      padding: 60px 0 !important;
-      border-top: 1px solid #202026 !important;
-    }
-    .contact-copy h2 {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: clamp(32px, 4vw, 56px) !important;
-      margin: 12px 0 16px !important;
-      color: #ffffff !important;
-      text-transform: uppercase !important;
-    }
-    .contact-copy p {
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 16px !important;
-      color: #94a3b8 !important;
-      line-height: 1.7 !important;
-      max-width: 720px !important;
-      margin-bottom: 40px !important;
-    }
-    .contact-list {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 14px !important;
-      max-width: 760px !important;
-    }
-    .contact-list a {
-      display: flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      padding: 18px 24px !important;
-      border: 1px solid #222228 !important;
-      background: rgba(12, 12, 16, 0.7) !important;
-      color: #e2e8f0 !important;
-      text-decoration: none !important;
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 15px !important;
-      transition: all 0.25s ease !important;
-      border-radius: 4px !important;
-    }
-    .contact-list a:hover {
-      border-color: #ffffff !important;
-      background: rgba(22, 22, 28, 0.9) !important;
-      color: #ffffff !important;
-      transform: translateX(4px) !important;
-    }
-    .contact-list a strong {
-      font-weight: 600 !important;
-    }
-    .contact-list a span:last-child {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 16px !important;
-    }
-
-    /* ==========================================================================
-       AUTHENTIC AIXION LAB 4-TAB HEADER & NAVIGATION
-       Matches exact layout: Brand | [The Lab, Work, Research, Approach] | View Lab, Menu, Contact
-       ========================================================================== */
-
-    .site-header {
-      position: fixed !important;
-      top: 0 !important;
-      left: 0 !important;
-      width: 100% !important;
-      height: 72px !important;
-      background: rgba(7, 7, 10, 0.85) !important;
-      backdrop-filter: blur(14px) !important;
-      -webkit-backdrop-filter: blur(14px) !important;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-      z-index: 1000 !important;
-      box-sizing: border-box !important;
-    }
-    .site-header__inner {
-      max-width: 1440px !important;
-      height: 100% !important;
-      margin: 0 auto !important;
-      padding: 0 4vw !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-    }
-
-    /* Brand */
-    .brand {
-      display: flex !important;
-      align-items: center !important;
-      gap: 14px !important;
-      text-decoration: none !important;
-      color: #ffffff !important;
-    }
-    .brand-mark {
-      width: 32px !important;
-      height: 32px !important;
-      border: 1px solid rgba(255, 255, 255, 0.3) !important;
-      border-radius: 50% !important;
-      display: flex !important;
-      align-items: center !important;
-      justify-content: center !important;
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 13px !important;
-      font-weight: 600 !important;
-      color: #ffffff !important;
-      letter-spacing: 0.5px !important;
-    }
-    .brand-copy {
-      display: flex !important;
-      flex-direction: column !important;
-      line-height: 1.15 !important;
-    }
-    .brand-copy strong {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 13px !important;
-      font-weight: 600 !important;
-      letter-spacing: 1.5px !important;
-      color: #ffffff !important;
-      text-transform: uppercase !important;
-    }
-    .brand-copy small {
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 11px !important;
-      color: #71717a !important;
-    }
-
-    /* 4 Primary Navigation Tabs */
-    .desktop-nav {
-      display: flex !important;
-      align-items: center !important;
-      gap: 36px !important;
-    }
-    @media (max-width: 860px) {
-      .desktop-nav {
-        display: none !important;
-      }
-    }
-    .desktop-nav a {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 13px !important;
-      letter-spacing: 2.5px !important;
-      text-transform: uppercase !important;
-      color: #a1a1aa !important;
-      text-decoration: none !important;
-      position: relative !important;
-      padding: 6px 0 !important;
-      transition: color 0.25s ease !important;
-    }
-    .desktop-nav a:hover,
-    .desktop-nav a.active {
-      color: #ffffff !important;
-    }
-    .desktop-nav a.active::after {
-      content: '' !important;
-      position: absolute !important;
-      bottom: -2px !important;
-      left: 0 !important;
-      width: 100% !important;
-      height: 1px !important;
-      background: #e2e8f0 !important;
-    }
-
-    /* Header Actions: View Lab, Menu, Contact */
-    .header-actions {
-      display: flex !important;
-      align-items: center !important;
-      gap: 16px !important;
-    }
-    .mode-toggle {
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 8px !important;
-      padding: 6px 14px !important;
-      border: 1px solid rgba(255, 255, 255, 0.16) !important;
-      border-radius: 99px !important;
-      background: transparent !important;
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 12px !important;
-      color: #d4d4d8 !important;
-      user-select: none !important;
-    }
-    @media (max-width: 600px) {
-      .mode-toggle {
-        display: none !important;
-      }
-    }
-    .mode-label {
-      color: #71717a !important;
-    }
-    .mode-toggle strong {
-      color: #ffffff !important;
-      font-weight: 500 !important;
-    }
-    .mode-track {
-      width: 20px !important;
-      height: 10px !important;
-      background: #27272a !important;
-      border-radius: 99px !important;
-      position: relative !important;
-      display: inline-block !important;
-    }
-    .mode-knob {
-      width: 8px !important;
-      height: 8px !important;
-      border-radius: 50% !important;
-      background: #ffffff !important;
-      position: absolute !important;
-      top: 1px !important;
-      left: 10px !important;
-    }
-
-    .header-menu-pill {
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 8px !important;
-      padding: 6px 14px !important;
-      border: 1px solid rgba(255, 255, 255, 0.16) !important;
-      border-radius: 99px !important;
-      background: transparent !important;
-      color: #d4d4d8 !important;
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 11px !important;
-      letter-spacing: 1.5px !important;
-      text-transform: uppercase !important;
-      text-decoration: none !important;
-      transition: all 0.25s ease !important;
-    }
-    .header-menu-pill:hover {
-      border-color: #ffffff !important;
-      color: #ffffff !important;
-    }
-    .menu-lines {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 3px !important;
-      width: 12px !important;
-    }
-    .menu-lines i {
-      display: block !important;
-      height: 1px !important;
-      width: 100% !important;
-      background: currentColor !important;
-    }
-
-    .header-contact {
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 4px !important;
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 13px !important;
-      letter-spacing: 2px !important;
-      text-transform: uppercase !important;
-      color: #ffffff !important;
-      text-decoration: none !important;
-      padding: 6px 0 !important;
-      transition: color 0.25s ease !important;
-    }
-    .header-contact:hover {
-      color: #a1a1aa !important;
-    }
-    .header-contact .arrow {
-      font-size: 14px !important;
-      transition: transform 0.25s ease !important;
-    }
-    .header-contact:hover .arrow {
-      transform: translate(2px, -2px) !important;
-    }
-
-    /* 2. REMOVE ← → ARROWS FROM JOURNEY SPECTRUM */
-    .journey-spectrum__controls {
-      display: none !important;
-    }
-
-    /* ==========================================================================
-       RESEARCH ARCHIVE & PAPER STYLES
-       ========================================================================== */
-
-    .research-feature {
-      margin: 40px 0 80px !important;
-      padding: 48px !important;
-      border: 1px solid #202028 !important;
-      background: rgba(12, 12, 16, 0.7) !important;
-      box-sizing: border-box !important;
-    }
-    .research-feature__copy {
-      max-width: 900px !important;
-    }
-    .research-feature__copy h2 {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: clamp(32px, 4.5vw, 56px) !important;
-      text-transform: uppercase !important;
-      color: #ffffff !important;
-      margin: 16px 0 20px !important;
-    }
-
-    .research-list {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 20px !important;
-      margin: 40px 0 80px !important;
-    }
-    .research-row {
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      justify-content: space-between !important;
-      padding: 32px 36px !important;
-      border: 1px solid #222228 !important;
-      background: rgba(10, 10, 14, 0.75) !important;
-      text-decoration: none !important;
-      gap: 32px !important;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
-    }
-    .research-row:hover {
-      border-color: #ffffff !important;
-      background: rgba(18, 18, 24, 0.95) !important;
-      transform: translateX(6px) !important;
-    }
-    @media (max-width: 860px) {
-      .research-row {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 20px !important;
-      }
-    }
-    .research-row > div:first-child {
-      flex: 1 !important;
-      max-width: 760px !important;
-    }
-    .research-row h3 {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 24px !important;
-      color: #ffffff !important;
-      margin: 0 0 10px !important;
-      text-transform: uppercase !important;
-    }
-    .research-row p {
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 15px !important;
-      line-height: 1.6 !important;
-      color: #94a3b8 !important;
-      margin: 0 0 8px !important;
-    }
-    .research-state-reason {
-      font-size: 13px !important;
-      color: #64748b !important;
-      margin: 0 !important;
-    }
-    .research-state-reason span {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 10px !important;
-      letter-spacing: 1.5px !important;
-      text-transform: uppercase !important;
-      color: #475569 !important;
-      display: inline-block !important;
-      margin-right: 8px !important;
-    }
-    .research-domain {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 12px !important;
-      letter-spacing: 2px !important;
-      text-transform: uppercase !important;
-      color: #64748b !important;
-      min-width: 140px !important;
-      text-align: right !important;
-    }
-    @media (max-width: 860px) {
-      .research-domain {
-        text-align: left !important;
-      }
-    }
-    .state-active-validation {
-      border-color: #38bdf8 !important;
-      color: #38bdf8 !important;
-    }
-    .state-hypothesis-frozen {
-      border-color: #fbbf24 !important;
-      color: #fbbf24 !important;
-    }
-    .state-active {
-      border-color: #34d399 !important;
-      color: #34d399 !important;
-    }
-
-    /* ==========================================================================
-       AIXION PRODUCTION HERO & FOOTER ARCHITECTURE
-       1. Eliminates massive empty voids:
-          - Content-driven height (no forced 100vh / min-height: 760px emptiness)
-          - Restores fluid typography and natural flow
-       2. Exact production footer:
-          - Authentic 3-column layout (2fr 1fr 1fr)
-          - Left-to-right aligned base bar with proper flex wrap and margins
-       ========================================================================== */
-
-    /* 1. ELIMINATE VOID / EMPTY SPACE IN EDITORIAL HEROES */
-    .home-hero,
-    .editorial-hero {
-      height: auto !important;
-      min-height: auto !important;
-      max-height: none !important;
-      padding: 130px 4vw 60px !important;
-      background: #070709 !important;
-      position: relative !important;
-      box-sizing: border-box !important;
-    }
-    .editorial-hero__content {
-      max-width: 1100px !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-    .editorial-hero__content h1 {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: clamp(48px, 7vw, 92px) !important;
-      font-weight: 700 !important;
-      letter-spacing: -1px !important;
-      line-height: 0.98 !important;
-      text-transform: uppercase !important;
-      margin: 14px 0 24px !important;
-      color: #ffffff !important;
-    }
-    .editorial-hero__copy {
-      font-family: 'Padauk', sans-serif !important;
-      font-size: clamp(16px, 1.8vw, 21px) !important;
-      line-height: 1.65 !important;
-      color: #94a3b8 !important;
-      max-width: 840px !important;
-      margin: 0 0 28px !important;
-      text-align: justify !important;
-      text-justify: inter-word !important;
-    }
-    .editorial-hero__actions {
-      display: flex !important;
-      flex-direction: row !important;
-      align-items: center !important;
-      gap: 18px !important;
-      margin-top: 24px !important;
-    }
-
-    /* Tighten gap between hero and subsequent sections */
-    .editorial-section,
-    .editorial-section--compact,
-    .editorial-section--cool {
-      padding: 40px 4vw 60px !important;
-      margin: 0 auto !important;
-      max-width: 1440px !important;
-      box-sizing: border-box !important;
-    }
-
-    /* 2. AUTHENTIC AIXION PRODUCTION 3-COLUMN FOOTER */
-    .site-footer {
-      background: #06090e !important;
-      border-top: 1px solid #151d2a !important;
-      padding: 60px 4vw 32px !important;
-      margin-top: 80px !important;
-      font-family: 'Padauk', sans-serif !important;
-      color: #94a3b8 !important;
-      width: 100% !important;
-      box-sizing: border-box !important;
-      position: relative !important;
-      z-index: 10 !important;
-    }
-    .site-footer__main {
-      display: grid !important;
-      grid-template-columns: 2fr 1fr 1fr !important;
-      gap: 50px !important;
-      max-width: 1400px !important;
-      margin: 0 auto 48px !important;
-      align-items: start !important;
-      box-sizing: border-box !important;
-    }
-    @media (max-width: 860px) {
-      .site-footer__main {
-        grid-template-columns: 1fr !important;
-        gap: 36px !important;
-      }
-    }
-
-    /* Column 1: Identity */
-    .site-footer__identity {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 12px !important;
-    }
-    .site-footer__eyebrow {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 13px !important;
-      letter-spacing: 3px !important;
-      color: #94a3b8 !important;
-      text-transform: uppercase !important;
-      margin: 0 !important;
-    }
-    .site-footer__statement {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: clamp(24px, 3.2vw, 42px) !important;
-      font-weight: 500 !important;
-      color: #ffffff !important;
-      margin: 0 !important;
-      letter-spacing: -0.5px !important;
-      line-height: 1.1 !important;
-      text-transform: uppercase !important;
-    }
-    .site-footer__subline {
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 14px !important;
-      color: #64748b !important;
-      margin: 0 !important;
-      line-height: 1.6 !important;
-      max-width: 420px !important;
-    }
-
-    /* Column 2: Navigation Links */
-    .site-footer__links {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 12px !important;
-    }
-    .site-footer__links a {
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 14px !important;
-      color: #94a3b8 !important;
-      text-decoration: none !important;
-      transition: color 0.2s ease !important;
-      width: fit-content !important;
-    }
-    .site-footer__links a:hover {
-      color: #ffffff !important;
-    }
-
-    /* Column 3: Contact & Links */
-    .site-footer__contact {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 14px !important;
-    }
-    .site-footer__desc {
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 14px !important;
-      color: #64748b !important;
-    }
-    .site-footer__link {
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 14px !important;
-      color: #cbd5e1 !important;
-      text-decoration: none !important;
-      display: inline-flex !important;
-      align-items: center !important;
-      gap: 6px !important;
-      transition: color 0.2s ease !important;
-      width: fit-content !important;
-    }
-    .site-footer__link:hover {
-      color: #ffffff !important;
-    }
-    .site-footer__link .arrow {
-      font-size: 13px !important;
-      transition: transform 0.2s ease !important;
-    }
-    .site-footer__link:hover .arrow {
-      transform: translate(2px, -2px) !important;
-    }
-
-    /* Base Horizontal Bar */
-    .site-footer__base {
-      display: flex !important;
-      justify-content: space-between !important;
-      align-items: center !important;
-      flex-wrap: wrap !important;
-      gap: 20px !important;
-      padding-top: 24px !important;
-      border-top: 1px solid #131b28 !important;
-      max-width: 1400px !important;
-      margin: 0 auto !important;
-      font-size: 11px !important;
-      color: #475569 !important;
-      font-family: 'Space Mono', monospace !important;
-      box-sizing: border-box !important;
-    }
-    .site-footer__badge {
-      letter-spacing: 1px !important;
-    }
-    .site-footer__copy {
-      color: #64748b !important;
-    }
-    .site-footer__process {
-      color: #64748b !important;
-      display: flex !important;
-      gap: 8px !important;
-      align-items: center !important;
-    }
-    .site-footer__process i {
-      font-style: normal !important;
-      color: #334155 !important;
-    }
-
-    /* ==========================================================================
-       AIXION LAB ARCHITECTURAL GRID & ALIGNMENT SYSTEM
-       Restores crisp multi-column cards, justified copy, and perfect margins
-       ========================================================================== */
-
-    :root {
-      --page-max-width: 1320px;
-    }
-
-    /* Container alignment */
-    .page-width,
-    .editorial-hero__content,
-    .site-header__inner,
-    .site-footer__main,
-    .site-footer__base {
-      width: 100% !important;
-      max-width: var(--page-max-width) !important;
-      margin-left: auto !important;
-      margin-right: auto !important;
-      box-sizing: border-box !important;
-    }
-
-    /* Sections */
-    .editorial-section,
-    .editorial-hero,
-    .home-hero {
-      width: 100% !important;
-      padding-left: clamp(20px, 4vw, 60px) !important;
-      padding-right: clamp(20px, 4vw, 60px) !important;
-      box-sizing: border-box !important;
-    }
-
-    /* Headings & Text Alignment */
-    h1, h2, h3, h4, .eyebrow, dt {
-      text-align: left !important;
-    }
-    p, dd, .image-story__body p, .chapter-copy p, .detail-card p, .content-card p, .principle p {
-      text-align: justify !important;
-      text-justify: inter-word !important;
-      line-height: 1.7 !important;
-    }
-
-    /* 1. PRINCIPLES GRID (3 Columns: Make state visible | Test the assumption | Keep authority explicit) */
-    .principles-grid,
-    .content-grid {
-      display: grid !important;
-      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-      gap: 28px !important;
-      margin: 40px 0 80px !important;
-      width: 100% !important;
-    }
-    @media (max-width: 900px) {
-      .principles-grid,
-      .content-grid {
-        grid-template-columns: 1fr !important;
-        gap: 20px !important;
-      }
-    }
-    .principle,
-    .content-card {
-      border: 1px solid #1e2430 !important;
-      background: rgba(12, 16, 24, 0.7) !important;
-      padding: 32px 28px !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 14px !important;
-      transition: border-color 0.25s ease !important;
-    }
-    .principle:hover,
-    .content-card:hover {
-      border-color: #3b82f6 !important;
-    }
-    .principle h3,
-    .content-card h3 {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 22px !important;
-      color: #ffffff !important;
-      margin: 0 !important;
-      text-transform: uppercase !important;
-      letter-spacing: 0.5px !important;
-    }
-    .principle p,
-    .content-card p {
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 15px !important;
-      color: #94a3b8 !important;
-      margin: 0 !important;
-      line-height: 1.6 !important;
-    }
-
-    /* 2. DETAIL GRID (2 Columns) */
-    .detail-grid {
-      display: grid !important;
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 28px !important;
-      margin: 36px 0 70px !important;
-      width: 100% !important;
-    }
-    @media (max-width: 800px) {
-      .detail-grid {
-        grid-template-columns: 1fr !important;
-      }
-    }
-    .detail-card {
-      border: 1px solid #1e2430 !important;
-      background: rgba(12, 16, 24, 0.7) !important;
-      padding: 36px 32px !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 16px !important;
-    }
-    .detail-card h3 {
-      font-family: 'Oswald', sans-serif !important;
-      font-size: 24px !important;
-      color: #ffffff !important;
-      margin: 0 !important;
-      text-transform: uppercase !important;
-    }
-    .detail-card p {
-      font-family: 'Padauk', sans-serif !important;
-      font-size: 15px !important;
-      color: #94a3b8 !important;
-      margin: 0 !important;
-    }
-
-    /* 3. WORK STORIES & SELECTED SYSTEMS (Generous width, clean padding) */
-    .work-story, .work-story--reverse {
-      display: block !important;
-      width: 100% !important;
-      margin: 48px 0 !important;
-      padding: 48px !important;
-      border: 1px solid #1e2430 !important;
-      background: rgba(10, 14, 22, 0.75) !important;
-      box-sizing: border-box !important;
-    }
-    .work-story__copy {
-      max-width: 1000px !important;
-    }
-
-    /* 4. TIGHTEN HERO SPACING WHILE PRESERVING BREATHING ROOM */
-    .editorial-hero {
-      padding-top: 130px !important;
-      padding-bottom: 50px !important;
-      background: #070709 !important;
-    }
-    .editorial-hero__content {
-      padding: 0 !important;
-    }
-
-    /* 5. FOOTER (Balanced 3-Column + Base Alignment) */
-    .site-footer {
-      background: #06090e !important;
-      border-top: 1px solid #151d2a !important;
-      padding: 70px clamp(20px, 4vw, 60px) 36px !important;
-      margin-top: 80px !important;
-    }
-    .site-footer__main {
-      display: grid !important;
-      grid-template-columns: 2fr 1fr 1fr !important;
-      gap: 60px !important;
-      margin-bottom: 50px !important;
-    }
-    @media (max-width: 860px) {
-      .site-footer__main {
-        grid-template-columns: 1fr !important;
-        gap: 36px !important;
-      }
-    }
-    .site-footer__base {
-      display: flex !important;
-      justify-content: space-between !important;
-      align-items: center !important;
-      flex-wrap: wrap !important;
-      gap: 20px !important;
-      padding-top: 28px !important;
-      border-top: 1px solid #131b28 !important;
-      font-family: 'Space Mono', monospace !important;
-      font-size: 12px !important;
-      color: #475569 !important;
-    }
-
-  </style>
-  <link rel="stylesheet" href="./editorial-parity.css?v=10">
-</head>
-<body class="theme-dark editorial-page">
-  <!-- Master Aixion Lab Header (Exact 4 Tabs: The Lab, Work, Research, Approach) -->
-  <header class="site-header">
-    <div class="site-header__inner">
-      <a class="brand" href="./index.html">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <span class="brand-copy">
-          <strong>AIXION LAB</strong>
-          <small>Applied systems engineering</small>
-        </span>
-      </a>
-
-      <!-- 4 Primary Tabs from aixionlab.com -->
-      <nav class="desktop-nav" aria-label="Primary navigation">
-        <a href="./about.html">The Lab</a>
-        <a href="./work.html" class="active">Work</a>
-        <a href="./research.html">Research</a>
-        <a href="./journey.html">Approach</a>
-      </nav>
-
-      <!-- Header Actions -->
-      <div class="header-actions">
-<a class="header-contact" href="./about.html#contact">
-          Contact <span class="arrow">↗</span>
-        </a>
-      </div>
-    </div>
-  </header>
-
-
-  <!-- Page Breadcrumb -->
-  <div class="page-breadcrumb" role="navigation" aria-label="Breadcrumb" style="padding: 110px 4vw 0; max-width: 1440px; margin: 0 auto; display: flex; gap: 8px; font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: 2px; color: #64748b; text-transform: uppercase;">
-    <a href="./index.html" style="color: #64748b; text-decoration: none;">AIXION LAB</a>
-    <span>/</span>
-    <span style="color: #ffffff;">AIXION CONTROL CORE</span>
-  </div>
-
-  <main id="main-content">
-<section id="overview"><section class="editorial-hero"><div class="editorial-hero__shade" aria-hidden="true"></div><div class="editorial-hero__content page-width" data-reveal="true"><p class="eyebrow eyebrow--light">Agent orchestration · governance · automation</p><h1>Aixion Control Core</h1><p class="editorial-hero__copy">A governed orchestration layer for context, agents, tools, policy, evidence and human authority.</p><div class="editorial-hero__actions"><div class="system-hero-meta"><span class="state-tag state-building">BUILDING</span><a class="button button--light" href="#evidence">Review evidence <span aria-hidden="true">↓</span></a></div></div></div><a class="scroll-cue" href="#system-current-state" aria-label="Scroll to explore this page"><span aria-hidden="true"></span> Scroll to explore</a></section></section><div class="system-subnav-wrap"><nav class="page-width system-subnav" aria-label="Aixion Control Core page sections"><a href="#overview">Overview</a><a href="#architecture">Architecture</a><a href="#demo">Demo</a><a href="#capabilities">Capabilities</a><a href="#mvp">MVP</a><a href="#evidence">Evidence</a><a href="#roadmap">Roadmap</a></nav></div><section id="page-content" class="editorial-section editorial-section--compact"><div class="page-width"><dl id="system-current-state" class="system-facts" data-reveal="true"><div><dt>Current gate</dt><dd>MVP runtime</dd></div><div><dt>Current focus</dt><dd>Orchestration, tool boundaries, policy and evidence capture.</dd></div><div><dt>Next gate</dt><dd>Policy-bound execution trace.</dd></div></dl><div class="career-only"><div class="career-only career-strip"><span>Career translation</span><div><i>Agent orchestration</i><i>Tool integration</i><i>Policy architecture</i><i>Human-in-the-loop</i><i>Evidence</i><i>APIs</i><i>State management</i></div></div></div></div></section><section id="architecture" class="editorial-section"><section class="image-story  visual-core" data-reveal="true"><div class="image-story__media"></div><div class="image-story__copy"><p class="eyebrow">PUBLIC ARCHITECTURE</p><h2>How this system makes the difficult parts visible.</h2><div class="image-story__body"><p>Coordinate autonomous capabilities while keeping execution observable, policy-bound and reviewable.</p><p>An orchestration architecture for intent routing, context assembly, planning, agents, tool execution, evidence capture and explicit approval boundaries.</p></div><a class="editorial-link" href="#engineering">Read the engineering approach<span aria-hidden="true">↗</span></a></div></section><div class="page-width architecture-wrap" data-reveal="true"><p class="eyebrow">SYSTEM FLOW / PUBLIC MODEL</p><ol class="signal-line" aria-label="Engineering lifecycle"><li><span class="signal-line__node" aria-hidden="true"></span><span>Intent</span></li><li><span class="signal-line__node" aria-hidden="true"></span><span>Context</span></li><li><span class="signal-line__node" aria-hidden="true"></span><span>Planning</span></li><li><span class="signal-line__node" aria-hidden="true"></span><span>Tools</span></li><li><span class="signal-line__node" aria-hidden="true"></span><span>Evidence</span></li><li><span class="signal-line__node" aria-hidden="true"></span><span>Policy</span></li><li><span class="signal-line__node" aria-hidden="true"></span><span>Human review</span></li></ol></div></section><section id="engineering" class="editorial-section editorial-section--cool"><div class="page-width"><header class="editorial-heading editorial-heading--left editorial-heading--storyline" data-reveal="true"><p class="eyebrow">ENGINEERING STORY</p><h2>Problem → challenge → build → outcome</h2><p class="editorial-heading__copy">The work is explained through its constraints and evidence, not a technology-logo wall.</p></header><div class="detail-grid impact-grid"><article class="detail-card" data-reveal="true"><p class="eyebrow">PROBLEM</p><h3>What makes this difficult?</h3><p>Useful agent systems can still become unreliable when context, tools, policy and authority are implicit.</p></article><article class="detail-card" data-reveal="true"><p class="eyebrow">CHALLENGE</p><h3>What must remain controlled?</h3><p>Coordinate autonomous capabilities while keeping execution observable, policy-bound and reviewable.</p></article><article class="detail-card" data-reveal="true"><p class="eyebrow">WHAT EXISTS</p><h3>The system response</h3><p>An orchestration architecture for intent routing, context assembly, planning, agents, tool execution, evidence capture and explicit approval boundaries.</p></article><article class="detail-card" data-reveal="true"><p class="eyebrow">OUTCOME</p><h3>What this enables</h3><p>An MVP path focused on controlled autonomy rather than a generic chat interface.</p></article></div><div class="detail-grid engineering-grid"><article class="detail-card" data-reveal="true"><h3>Orchestration</h3><p>Intent is decomposed into explicit stages so the system can explain what it is doing and why.</p></article><article class="detail-card" data-reveal="true"><h3>Tool boundaries</h3><p>Tools are treated as governed capabilities rather than invisible side effects of an agent response.</p></article><article class="detail-card" data-reveal="true"><h3>Evidence before authority</h3><p>Execution traces, policy checks and evidence are first-class parts of the architecture.</p></article></div></div></section><section id="demo" class="editorial-section editorial-section--cool"><div class="page-width"><header class="editorial-heading editorial-heading--left editorial-heading--storyline" data-reveal="true"><p class="eyebrow">LIVE OPERATIONAL DEMO</p><h2>Aixion Control Tower in Action</h2><p class="editorial-heading__copy">Explore the complete mobile governance lifecycle step-by-step: select any operational phase below to inspect live agent interactions, policy checkpoints, and cryptographic audit proofs.</p></header><div style="margin:2rem 0 3rem;background:var(--paper-bright);border:1px solid var(--line-strong);border-radius:20px;overflow:hidden;box-shadow:0 20px 50px rgba(0, 0, 0, 0.05)"><style>
-        .tower-stepper-bar {
-          display: grid;
-          grid-template-columns: repeat(6, 1fr);
-          border-bottom: 1px solid var(--line-strong);
-          background: rgba(0, 0, 0, 0.02);
-          overflow-x: auto;
-        }
-        .tower-main-stage {
-          display: grid;
-          grid-template-columns: minmax(300px, 360px) 1fr;
-          gap: 48px;
-          padding: 44px 48px;
-          align-items: center;
-        }
-        @media (max-width: 900px) {
-          .tower-stepper-bar {
-            grid-template-columns: repeat(6, minmax(140px, 1fr));
-            scroll-snap-type: x mandatory;
-          }
-          .tower-main-stage {
-            grid-template-columns: 1fr;
-            padding: 28px 20px;
-            gap: 36px;
-          }
-        }
-      </style><div class="tower-stepper-bar"><button style="padding:16px 14px;border:none;background:var(--paper-bright);border-bottom:2px solid var(--ink);cursor:pointer;text-align:left;transition:all 0.2s ease;position:relative"><div style="font-size:10px;font-family:var(--mono);letter-spacing:0.1em;color:var(--accent-deep);margin-bottom:4px">01<!-- --> • <!-- -->SECURE ACCESS</div><div style="font-size:13px;font-family:var(--serif);font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Enterprise Mobile Gateway</div><div style="position:absolute;bottom:-2px;left:0;width:0%;height:2px;background:var(--accent-deep);transition:width 0.1s linear"></div></button><button style="padding:16px 14px;border:none;background:transparent;border-bottom:2px solid transparent;cursor:pointer;text-align:left;transition:all 0.2s ease;position:relative"><div style="font-size:10px;font-family:var(--mono);letter-spacing:0.1em;color:var(--muted);margin-bottom:4px">02<!-- --> • <!-- -->REAL-TIME TELEMETRY</div><div style="font-size:13px;font-family:var(--serif);font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Live Action Queue</div></button><button style="padding:16px 14px;border:none;background:transparent;border-bottom:2px solid transparent;cursor:pointer;text-align:left;transition:all 0.2s ease;position:relative"><div style="font-size:10px;font-family:var(--mono);letter-spacing:0.1em;color:var(--muted);margin-bottom:4px">03<!-- --> • <!-- -->GOVERNANCE SETUP</div><div style="font-size:13px;font-family:var(--serif);font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Autonomous Fleet Pairing</div></button><button style="padding:16px 14px;border:none;background:transparent;border-bottom:2px solid transparent;cursor:pointer;text-align:left;transition:all 0.2s ease;position:relative"><div style="font-size:10px;font-family:var(--mono);letter-spacing:0.1em;color:var(--muted);margin-bottom:4px">04<!-- --> • <!-- -->HUMAN-IN-THE-LOOP</div><div style="font-size:13px;font-family:var(--serif);font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Review &amp; One-Tap Approval</div></button><button style="padding:16px 14px;border:none;background:transparent;border-bottom:2px solid transparent;cursor:pointer;text-align:left;transition:all 0.2s ease;position:relative"><div style="font-size:10px;font-family:var(--mono);letter-spacing:0.1em;color:var(--muted);margin-bottom:4px">05<!-- --> • <!-- -->FAIL-CLOSED DEFENSE</div><div style="font-size:13px;font-family:var(--serif);font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Adversarial Risk Detection</div></button><button style="padding:16px 14px;border:none;background:transparent;border-bottom:2px solid transparent;cursor:pointer;text-align:left;transition:all 0.2s ease;position:relative"><div style="font-size:10px;font-family:var(--mono);letter-spacing:0.1em;color:var(--muted);margin-bottom:4px">06<!-- --> • <!-- -->IMMUTABLE AUDIT</div><div style="font-size:13px;font-family:var(--serif);font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Tamper-Proof Audit Trail</div></button></div><div class="tower-main-stage"><div style="display:flex;justify-content:center;align-items:center"><div style="width:320px;aspect-ratio:9/20;border-radius:44px;background:#0d1117;padding:10px;box-shadow:0 28px 65px -15px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.12);position:relative;cursor:pointer" title="Click to Pause"><div style="position:absolute;top:16px;left:50%;transform:translateX(-50%);width:72px;height:4px;border-radius:4px;background:rgba(255, 255, 255, 0.25);z-index:10"></div><div style="width:100%;height:100%;border-radius:36px;overflow:hidden;position:relative;background:#ffffff"><video src="/videos/steps/01_login.mp4" playsInline="" muted="" autoPlay="" style="width:100%;height:100%;object-fit:cover;display:block"></video></div></div></div><div><div style="display:inline-flex;align-items:center;padding:4px 12px;border-radius:99px;background:rgba(0, 0, 0, 0.04);border:1px solid var(--line-strong);font-family:var(--mono);font-size:11px;letter-spacing:0.08em;color:var(--accent-deep);margin-bottom:16px">PHASE <!-- -->01<!-- --> • <!-- -->SECURE ACCESS</div><h2 style="font-family:var(--serif);font-size:clamp(32px, 3.2vw, 44px);font-weight:400;line-height:1.12;margin:0 0 16px 0;color:var(--text);letter-spacing:-0.02em">Enterprise Mobile Gateway</h2><p style="font-size:15px;line-height:1.75;color:var(--muted);margin:0 0 28px 0;max-width:620px">Instant authenticated access to autonomous agent operations. Review code diffs and sensitive tool calls from anywhere.</p><div style="display:grid;gap:14px;max-width:620px;margin-bottom:28px"><div style="padding:16px 20px;border-radius:12px;border:1px solid var(--line);background:rgba(0, 0, 0, 0.015);display:flex;align-items:flex-start;gap:16px"><span style="font-size:20px;line-height:1">🔐</span><div><div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px">Hardware-Backed Session</div><div style="font-size:12px;color:var(--muted);line-height:1.5">Biometric session keys with cryptographic device pinning</div></div></div><div style="padding:16px 20px;border-radius:12px;border:1px solid var(--line);background:rgba(0, 0, 0, 0.015);display:flex;align-items:flex-start;gap:16px"><span style="font-size:20px;line-height:1">⚡</span><div><div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:3px">Zero Latency Access</div><div style="font-size:12px;color:var(--muted);line-height:1.5">Direct streaming connection to control tower cluster</div></div></div></div><div style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;background:rgba(0, 0, 0, 0.03);font-size:11px;font-family:var(--mono);letter-spacing:0.05em;color:var(--muted)"><span>✓</span><span>ZERO-TRUST GUARANTEE • NEVER SHIPS WITHOUT EXPLICIT APPROVAL • <!-- -->FIPS-140-3 READY</span></div></div></div></div></div></section><section id="capabilities" class="editorial-section editorial-section--cool"><div class="page-width"><header class="editorial-heading editorial-heading--left " data-reveal="true"><p class="eyebrow">CONTROL CORE CAPABILITIES</p><h2>The control plane is built from explicit capabilities.</h2></header><div class="content-grid"><article class="content-card" data-reveal="true"><h3>Intent routing</h3><p>Designed as an inspectable stage rather than an invisible side effect.</p></article><article class="content-card" data-reveal="true"><h3>Context assembly</h3><p>Designed as an inspectable stage rather than an invisible side effect.</p></article><article class="content-card" data-reveal="true"><h3>Planning</h3><p>Designed as an inspectable stage rather than an invisible side effect.</p></article><article class="content-card" data-reveal="true"><h3>Agent coordination</h3><p>Designed as an inspectable stage rather than an invisible side effect.</p></article><article class="content-card" data-reveal="true"><h3>Tool execution</h3><p>Designed as an inspectable stage rather than an invisible side effect.</p></article><article class="content-card" data-reveal="true"><h3>Policy boundaries</h3><p>Designed as an inspectable stage rather than an invisible side effect.</p></article><article class="content-card" data-reveal="true"><h3>Evidence capture</h3><p>Designed as an inspectable stage rather than an invisible side effect.</p></article><article class="content-card" data-reveal="true"><h3>Human approval</h3><p>Designed as an inspectable stage rather than an invisible side effect.</p></article></div><div id="mvp" class="detail-card control-core-demo" data-reveal="true"><p class="eyebrow">ILLUSTRATIVE ARCHITECTURE TRACE</p><h3>Intent → planner → approved tool → evidence → policy → human review</h3><p>This sequence explains the proposed runtime model. It is a labelled architecture illustration, not production telemetry.</p></div></div></section><section id="evidence" class="editorial-section editorial-section--compact"><div class="page-width"><header class="editorial-heading editorial-heading--left " data-reveal="true"><p class="eyebrow">EVIDENCE / PUBLIC BOUNDARY</p><h2>Claims stay bounded by what can be shown.</h2><p class="editorial-heading__copy">Proof records are public-safe summaries. Sensitive logic and operational data stay outside the site.</p></header><div class="evidence-list"><div class="evidence-row" data-reveal="true"><span>MVP</span><strong>Architecture and runtime implementation in active development</strong><div class="evidence-actions"><span class="state-tag state-building">BUILDING</span><button class="evidence-trigger">Inspect evidence</button><dialog class="evidence-dialog" aria-label="Aixion Control Core / Architecture and runtime implementation in active development evidence record"><aside class="evidence-drawer"><div class="evidence-drawer-head"><div><p class="eyebrow">EVIDENCE RECORD</p><h2>Aixion Control Core / Architecture and runtime implementation in active development</h2></div><button class="drawer-close" aria-label="Close evidence">×</button></div><div class="evidence-result-card"><span>RESULT / STATE</span><strong>BUILDING</strong><p>Architecture and runtime implementation in active development</p></div><dl class="evidence-detail-list"><div><dt>Type</dt><dd>MVP</dd></div><div><dt>Authority</dt><dd>Public-safe evidence summary</dd></div><div><dt>Proof surface</dt><dd>Summary-only public record</dd></div></dl><div class="evidence-proof-placeholder"><span>PUBLIC PROOF STATUS</span><strong>Summary only.</strong><p>No external artifact is linked for this record. The public claim is intentionally limited to the evidence summary above.</p></div><div class="evidence-boundary-note"><strong>Public boundary</strong><p>Private implementation details, credentials, proprietary research mechanics and sensitive runtime data remain outside the website.</p></div></aside></dialog></div></div><div class="evidence-row" data-reveal="true"><span>DEMO</span><strong>Public site uses clearly labelled architecture demonstrations</strong><div class="evidence-actions"><span class="state-tag state-demo">DEMO</span><button class="evidence-trigger">Inspect evidence</button><dialog class="evidence-dialog" aria-label="Aixion Control Core / Public site uses clearly labelled architecture demonstrations evidence record"><aside class="evidence-drawer"><div class="evidence-drawer-head"><div><p class="eyebrow">EVIDENCE RECORD</p><h2>Aixion Control Core / Public site uses clearly labelled architecture demonstrations</h2></div><button class="drawer-close" aria-label="Close evidence">×</button></div><div class="evidence-result-card"><span>RESULT / STATE</span><strong>DEMO</strong><p>Public site uses clearly labelled architecture demonstrations</p></div><dl class="evidence-detail-list"><div><dt>Type</dt><dd>DEMO</dd></div><div><dt>Authority</dt><dd>Public-safe evidence summary</dd></div><div><dt>Proof surface</dt><dd>Summary-only public record</dd></div></dl><div class="evidence-proof-placeholder"><span>PUBLIC PROOF STATUS</span><strong>Summary only.</strong><p>No external artifact is linked for this record. The public claim is intentionally limited to the evidence summary above.</p></div><div class="evidence-boundary-note"><strong>Public boundary</strong><p>Private implementation details, credentials, proprietary research mechanics and sensitive runtime data remain outside the website.</p></div></aside></dialog></div></div><div class="evidence-row" data-reveal="true"><span>BOUNDARY</span><strong>Demo traces are never presented as production telemetry</strong><div class="evidence-actions"><span class="state-tag state-enforced">ENFORCED</span><button class="evidence-trigger">Inspect evidence</button><dialog class="evidence-dialog" aria-label="Aixion Control Core / Demo traces are never presented as production telemetry evidence record"><aside class="evidence-drawer"><div class="evidence-drawer-head"><div><p class="eyebrow">EVIDENCE RECORD</p><h2>Aixion Control Core / Demo traces are never presented as production telemetry</h2></div><button class="drawer-close" aria-label="Close evidence">×</button></div><div class="evidence-result-card"><span>RESULT / STATE</span><strong>ENFORCED</strong><p>Demo traces are never presented as production telemetry</p></div><dl class="evidence-detail-list"><div><dt>Type</dt><dd>BOUNDARY</dd></div><div><dt>Authority</dt><dd>Public/private boundary</dd></div><div><dt>Proof surface</dt><dd>Summary-only public record</dd></div></dl><div class="evidence-proof-placeholder"><span>PUBLIC PROOF STATUS</span><strong>Summary only.</strong><p>No external artifact is linked for this record. The public claim is intentionally limited to the evidence summary above.</p></div><div class="evidence-boundary-note"><strong>Public boundary</strong><p>Private implementation details, credentials, proprietary research mechanics and sensitive runtime data remain outside the website.</p></div></aside></dialog></div></div></div></div></section><section id="roadmap" class="editorial-section editorial-section--dark"><div class="page-width next-gate" data-reveal="true"><div><p class="eyebrow eyebrow--light">NEXT GATE</p><h2 class="next-gate__title--single">Policy-bound execution trace.</h2><p>Orchestration, tool boundaries, policy and evidence capture.</p></div><a class="button button--light" href="./work.html">All systems <span aria-hidden="true">↗</span></a></div></section><!--$--><!--/$-->
-  </main>
-
-
-  <!-- Global Standard Aixion x Kirifuda Footer -->
-  <footer class="site-footer">
-    <div class="site-footer__main">
-      <div class="site-footer__identity">
-        <p class="site-footer__eyebrow">AIXION LAB</p>
-        <p class="site-footer__statement">Research, build, validate, learn.</p>
-        <p class="site-footer__subline">Applied intelligence and engineering, built with evidence.</p>
-      </div>
-      <nav class="site-footer__links" aria-label="Footer navigation">
-        <a href="./about.html">The Lab</a>
-        <a href="./work.html">Work</a>
-        <a href="./research.html">Research</a>
-        <a href="./journey.html">Approach</a>
-        <a href="./resume.html">Career snapshot</a>
-      </nav>
-      <div class="site-footer__contact">
-        <span class="site-footer__desc">Independent applied-engineering lab</span>
-        <a class="site-footer__link" href="https://github.com/ramgolladi1503-sys" target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a class="site-footer__link" href="./about.html#contact">Start a conversation ↗</a>
-      </div>
-    </div>
-    <div class="site-footer__base">
-      <div class="site-footer__badge">AIXION LAB / DEPLOYMENT ATTESTATION UNAVAILABLE</div>
-      <div class="site-footer__copy">© 2026 Aixion Lab</div>
-      <div class="site-footer__process">Research · Build · Validate · Observe · Learn</div>
-    </div>
-  </footer>
-
-
-
-  <script src="./subpage-motion.js?v=13"></script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Control Tower — Aixion Lab</title><meta name="description" content="Review a coding agent’s request in Aixion Control Tower. Explore the Android approval flow and the Control Core architecture."><link rel="canonical" href="https://aixionlab.com/systems/control-core">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#171613;background:#f7f0e6;font:16px/1.45 Arial,Helvetica,sans-serif;--o:#ff6307;--paper:#fffaf1}a,button{color:inherit;font:inherit;cursor:pointer;text-decoration:none;border:none;background:none;padding:0}a:hover,button:hover{color:#a33b00}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #16735e;outline-offset:4px}#demo{isolation:isolate;position:relative;min-height:max(100svh,730px);display:grid;grid-template-rows:84px 1fr 106px;overflow:hidden;background:linear-gradient(125deg,#f7efe5,#e4d9cd 73%,#d1c2b3)}header,footer,.row,.tools,nav{display:flex;align-items:center;justify-content:space-between}header,footer{padding:0 5vw;position:relative;z-index:3}header{font-size:14px;font-weight:600}header a:first-child{font-size:22px;letter-spacing:-1.4px;display:flex;align-items:center;gap:6px}.brand{width:30px;animation:tilt 3s ease-in-out}nav,.tools{gap:26px}.pill{background:#181715;color:white;padding:14px 23px;border-radius:35px;font-weight:bold;font-size:15px;display:inline-flex;align-items:center;gap:24px}.pill:hover{background:#34302d;color:white}.pill b{font-size:19px;line-height:1;color:var(--o)}header .pill{font-size:13px;padding:11px 19px}.floor{position:absolute;inset:57% 0 0;z-index:-2;background:linear-gradient(162deg,#eee3d5,#fff7eb 39%,#ede0d0 84%);box-shadow:0 -4px 20px #622c080a}.floor:before{content:"";position:absolute;inset:0;background:linear-gradient(12deg,transparent 55%,#6e4a3221 57%,transparent 66%);filter:blur(9px)}.wire{position:absolute;bottom:8%;width:100%;height:22%;z-index:-1;overflow:visible}.stage{display:grid;grid-template-columns:55% 45%;align-items:center;width:90%;margin:auto}.copy{position:relative;z-index:2;padding-bottom:8vh}small,.mono{font:600 11px/1.5 'Courier New',monospace;letter-spacing:.1em;text-transform:uppercase}small{display:flex;align-items:center;gap:10px}small:before{content:"";background:var(--o);width:9px;height:9px;border-radius:50%}h1,h2,h3,p{margin:0}h1{font-size:clamp(63px,min(7.4vw,12vh),150px);line-height:.93;letter-spacing:-.082em;margin:23px 0}em{color:var(--o);font-style:normal}.copy p{font-size:clamp(17px,1.4vw,24px);max-width:40ch;letter-spacing:-.035em;color:#453e37;line-height:1.42;margin-bottom:28px}.tools{justify-content:start;gap:18px;flex-wrap:wrap}.tools button:not(.pill){font-size:15px;text-decoration:underline;text-underline-offset:5px}.rig{height:548px;position:relative;perspective:1300px;display:grid;place-items:center;--angle:-13deg}.rig:after{content:"";width:92%;height:56px;position:absolute;bottom:-8px;left:24%;background:radial-gradient(ellipse at 30% 50%,#41290fd6,transparent 68%);filter:blur(9px);transform:rotate(-3deg);z-index:-1}.phone{position:relative;width:260px;height:526px;border-radius:40px;background:linear-gradient(126deg,#fff,#b6ada1 16%,#fcf4e8 37%,#8b8275 66%,#fff5e6 93%,#443d36);padding:4px;transform:rotateY(var(--angle)) rotateX(5deg) rotateZ(3deg);box-shadow:1px 0 0 #fff,3px 2px #938a80,5px 3px #afa598,8px 5px #71675b,10px 6px #403933,13px 12px 24px #4e311a42;transition:transform .85s cubic-bezier(.2,.75,.2,1);z-index:2}.phone:before{content:"";position:absolute;right:-10px;top:125px;height:59px;width:5px;background:linear-gradient(#eee,#62594f,#91867b);border-radius:5px;box-shadow:0 76px #776e63}.screen{border:7px solid #151412;height:100%;border-radius:37px;background:linear-gradient(130deg,#fffdf9,#eee8dd);padding:9px 15px 16px;display:flex;flex-direction:column;overflow:hidden}.status{font-size:10px;padding:0 6px;font-weight:bold}.status:before{content:"";position:absolute;left:48%;width:12px;height:12px;background:#121212;border-radius:50%}.top{border-bottom:1px solid #211e191c;padding:17px 0 12px;font-size:15px;font-weight:700;letter-spacing:-.6px}.top svg{width:23px;vertical-align:middle}.led{width:9px;height:9px;background:#ff6307;border-radius:50%;box-shadow:0 0 0 4px #ff630722}.glass{flex:1;display:flex;flex-direction:column}.glass h3{font-size:26px;letter-spacing:-1.4px;line-height:1.05;margin:7px 0 15px}.glass .mono{margin-top:19px;font-size:10px;color:#5e5850}.glass p{font-size:13px;color:#534d48;line-height:1.4;margin:10px 0}.card{background:#fffdfa;padding:13px;border:1px solid #d9d3c8;border-radius:16px;font-size:13px;box-shadow:0 3px 6px #5f3d170a;overflow-wrap:anywhere}.card b{display:block}.card span{color:#635c54;font-size:11px}.card+.card{margin-top:7px}.code{background:#252522;color:white;font:12px/1.9 monospace;padding:14px 9px;border-radius:13px}.del{color:#ffb39b}.add{color:#aeedc8}.bottom{margin-top:auto}.tap{width:100%;padding:12px;border-radius:14px;background:#1b1b19;color:#fff;font-size:14px;font-weight:bold}.tap:hover{background:#38352f;color:#fff}.tap+.tap{margin-top:6px}.yes{background:#b9e4ce;color:#143d2b}.no{background:#efdfd6;color:#612f1d}.home{width:70px;height:4px;background:#191816;border-radius:20px;margin:14px auto -6px}.pair{margin:13px auto 19px;width:121px;height:121px;border:1px solid #e2c4ab;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(#ff680014 0 17px,#ee995b77 18px,#fff0 19px 23px);animation:pulse 2s ease-out 2}.pair svg{width:58px;filter:drop-shadow(2px 5px 4px #6c422132)}.log{font:12px/1.32 monospace;border-top:1px solid #d8d0c5;padding:8px 0;display:flex;gap:8px}.log strong{color:#a33b00}.ball{position:absolute;width:42px;height:42px;bottom:0;left:6%;border-radius:50%;background:radial-gradient(circle at 35% 23%,#fff 1%,#aaa8a1 7%,#31302d 32%,#b2aa9e 39%,#49453f 48%,#171512 68%,#b2a99c 86%);box-shadow:3px 6px 6px #372a1d52,27px 9px 11px -6px #38291b63;transition:transform .9s}.stack{position:absolute;bottom:12%;right:2%;width:107px;height:90px;transform:rotate(-3deg)}.stack i{position:absolute;left:0;width:100%;height:44px;background:linear-gradient(90deg,#bedec9,#83b39c 56%,#618273);border-radius:50% / 25%;box-shadow:0 2px 0 #cff2e0,16px 22px 18px #3b261a42}.stack i:before{content:"";position:absolute;inset:-6px 0 auto;height:21px;background:linear-gradient(30deg,#cff9db,#87b29f);border-radius:50%;border:1px solid #dbfbea}.stack i:nth-child(2){bottom:27px}.stack i:nth-child(3){bottom:56px}.stack i:first-child{bottom:0}
+footer{gap:4vw}.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;flex:1}.steps button{text-align:left;line-height:1.4;font-weight:600;letter-spacing:-.03em;padding:13px 0;border-top:2px solid #18171635;font-size:15px}.steps button[aria-current]{border-color:var(--o)}.steps span{font:12px monospace;margin-right:10px;color:#655c52}.steps [aria-current] span{color:#a33800}.reset{border:1px solid #6c6359;border-radius:50%;width:44px;height:44px;font-size:24px}.record{padding:75px 6vw 120px;max-width:1300px;margin:auto}.record h2{font-size:clamp(46px,6vw,92px);letter-spacing:-.075em;line-height:1.05;margin:20px 0}.record p{max-width:68ch;margin:15px 0 30px}.record details{border-top:1px solid #b5aa9c;padding:18px 0}.record summary{cursor:pointer;font-size:24px;letter-spacing:-.04em;font-weight:bold}.record a{text-decoration:underline;text-underline-offset:4px}.record [id]{scroll-margin-top:25px}
+@keyframes rise{from{opacity:.2;transform:translateY(14px)}}@keyframes tilt{50%{transform:perspective(120px) rotateY(55deg)}}@keyframes pulse{50%{transform:scale(1.06)}}.enter{animation:rise .43s ease-out}
+@media(max-width:1050px){.stack{right:-12%}.ball{left:-7%}.steps span{display:block}.copy p{max-width:32ch}.copy h1{font-size:6.9vw}}
+@media(max-width:760px){#demo{display:block;min-height:0}header{height:60px}header a:first-child{font-size:17px}.brand{width:24px}header .pill{padding:9px 14px}nav{display:none}.stage{display:block}.copy{padding:24px 0 0}.copy h1{font-size:clamp(43px,10.7vw,64px);margin:10px 0 12px}.copy h1 br{display:none}.copy p{font-size:16px;max-width:42ch;margin-bottom:15px}.tools .pill{padding:10px 17px;font-size:14px}.tools{gap:12px}.rig{height:555px;margin:12px auto 0;max-width:400px}.phone{transform:rotateY(-5deg) rotateX(2deg) rotateZ(1deg)}.stack{right:-10%;width:80px}.ball{left:-1%;width:32px;height:32px}.wire{bottom:9%;height:14%}.floor{top:65%}footer{padding:12px 5vw 24px;gap:9px}.steps{grid-template-columns:repeat(3,1fr);gap:4px 8px}.steps button{font-size:13px;padding:9px 0}.steps span{display:inline;margin-right:5px;font-size:10px}.reset{width:35px;height:35px;font-size:20px}.record{padding-top:40px}small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.transport{display:flex;align-items:center;gap:15px}.transport button{border:1px solid #17161355;border-radius:24px;min-width:116px;padding:10px 15px;font-weight:bold;font-size:13px}.transport button:hover{background:#fff8}.transport #manual{min-width:auto;border:0;text-decoration:underline;text-underline-offset:4px}
+#demo[data-tour] .copy .pill{animation:tapDemo 3.6s linear both}
+@keyframes tapDemo{0%,87%,98%,100%{transform:scale(1)}90%{transform:scale(.94)}}
+@media(max-width:1100px){nav{display:none}}
+@media(max-width:760px){header .pill{display:none}.transport{gap:5px}.transport button{font-size:12px;min-width:92px;padding:8px}.transport #manual{padding:6px}.copy{padding-top:10px;min-height:256px}.copy h1{font-size:clamp(34px,9vw,52px)}.copy p{font-size:15px}.rig{margin-top:0;height:450px}.phone{transform:scale(.82) rotateY(var(--angle)) rotateX(2deg) rotateZ(1deg);transform-origin:50% 0}.floor{top:60%}.ball{left:0}.wire{bottom:14%}}
+@media(max-width:360px){header a:first-child{font-size:13px}.transport button{min-width:80px}.copy{min-height:285px}}
+html,body{overflow:hidden;overscroll-behavior:none}#demo{min-height:0;height:100dvh;grid-template-rows:9vh 1fr 10vh;display:grid;touch-action:pan-x}#world{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.three :is(.floor,.wire,.ball,.stack){display:none}.symbol.live canvas{display:block;width:32px;height:32px}.symbol.live+.brand{display:none}.stage{display:grid;grid-template-columns:55% 45%;position:absolute;inset:9% 5% 11%;width:auto;align-items:center;margin:0}.copy{align-self:start;padding:5vh 0 0;min-height:0}.copy h1{font-size:min(6.5vw,10vh);margin:2vh 0}.copy p{font-size:clamp(15px,1.35vw,21px);max-width:39ch;margin-bottom:2.5vh}.rig{height:526px;width:100%;margin:0;transform:scale(var(--size)) translateY(-5%)}.phone{transform:rotateY(var(--angle)) rotateX(4deg) rotateZ(2deg);transform-origin:center;transition:transform 1.1s}.story .rig{display:none}.story .copy{grid-column:1/-1}.story .copy p{max-width:36ch}.story h1{font-size:min(6vw,10vh)}.story .tools{gap:12px}.story .tools button{font-size:14px}footer{grid-row:3;gap:2vw;padding:0 4vw}.steps{gap:6px;grid-template-columns:repeat(9,1fr)}.steps button{font-size:13px}.steps span{display:block}.steps button[aria-current]{border-top:3px solid var(--o)}.steps [aria-current] span{color:#ae4000}.next,.reset{border:1px solid #635d57;width:38px;height:38px;border-radius:50%;font-size:20px}.arrows{display:flex;gap:6px}.hint{font-size:12px;letter-spacing:0;color:#53493d}.transport{gap:8px}.transport #play{min-width:108px}header{padding:0 4vw}.tools .pill{padding:12px 19px}.still *{animation:none!important;transition:none!important}
+body:not(.three) .ball{position:fixed;left:0;bottom:17%;animation:travel 6s infinite ease-in-out alternate}@keyframes travel{from{left:6%;transform:rotate(0)}to{left:89%;transform:rotate(1080deg)}}
+@media(max-width:1100px){.hint{display:none}.steps button{font-size:12px}.copy h1{font-size:min(7vw,9vh)}}
+@media(max-width:760px) and (orientation:portrait){.stage{display:block;inset:8% 5% 10%}.copy{padding:1vh 0 0}.copy h1,.story h1{font-size:clamp(32px,9vw,54px);margin:1vh 0}.copy p{font-size:clamp(14px,1.82vh,17px);line-height:1.28;margin-bottom:1.3vh}.rig{position:absolute;top:var(--top);left:50%;width:265px;transform-origin:top center;transform:translateX(-50%) scale(var(--size))}.tools .pill{padding:8px 14px}.copy small{font-size:9px}.steps button{font-size:0;padding:8px 0;min-width:0}.steps span{font-size:10px;display:block;margin:0}.steps{gap:3px}.arrows{gap:4px}.next,.reset{width:30px;height:30px;font-size:17px}footer{padding:0 3vw}header{height:auto}.story .copy{padding-top:5vh}.story h1{font-size:10vw}.transport #play{min-width:87px}.transport{gap:0}header a:first-child{font-size:15px}.symbol.live canvas{width:24px;height:24px}}
+@media(max-height:650px) and (orientation:landscape){header{height:auto}.stage{display:grid}.copy{padding:2vh 0 0}.copy h1{font-size:8vh;margin:1vh 0}.copy p{font-size:13px;margin:1vh 0}.tools .pill{padding:7px 14px}.steps button{font-size:0}.steps span{font-size:10px}.next,.reset{width:28px;height:28px}.rig{max-width:none}.transport button{padding:5px}.copy small{font-size:9px}}
+@media(min-width:900px) and (min-height:520px){.steps button{font-size:13px;padding:5px 0}.steps span{font-size:10px;display:block}}
+@media(min-width:761px) and (max-width:899px){.steps button{font-size:0}.steps span{font-size:11px}}
+@media(max-width:760px) and (orientation:portrait){.rig{transform:translateX(-50%) scale(calc(var(--size)*.88))}.story .copy p{max-width:37ch}}
+.stage{grid-template-rows:minmax(0,1fr)}
+@media(max-width:760px) and (orientation:portrait){.stage{top:9%}.copy{padding-top:0}}
+@media(max-width:760px) and (orientation:landscape){.rig{margin:0}.stage{display:grid;grid-template-columns:55% 45%}.steps{grid-template-columns:repeat(9,1fr)}}
+.steps button{font-size:clamp(11px,1vw,16px);letter-spacing:-.025em;padding:12px 0}
+.switches,.routing{display:flex;align-items:center;gap:6px;font-size:13px;margin:12px 0;justify-content:space-between}
+.chip{font-size:12px;font-weight:bold;border:1px solid #b9afa3;border-radius:12px;padding:10px 8px;background:#fffcf6;min-width:40px}
+.chip.on{background:#bde5d5;color:#153c2d}.chip:hover{border-color:#dc5300}.routing{justify-content:start;margin-bottom:18px}.routing button{padding:9px 14px}
+dialog{width:min(430px,90vw);background:#faf4ea;color:#201d1a;border:none;border-radius:24px;padding:26px;box-shadow:0 24px 90px #21160838}
+dialog::backdrop{background:#2e251e5e;backdrop-filter:blur(5px)}dialog h2{font-size:32px;letter-spacing:-1.8px}dialog ol{overflow:auto;max-height:46vh;overscroll-behavior:contain;padding:0 0 0 27px;touch-action:pan-y}dialog li{padding:9px 0;border-bottom:1px solid #30251d20}dialog li::marker{color:#ac4100}dialog p{font-size:14px}
+[data-chapter="5"] .log{font-size:11px;padding:6px 0}.glass .switches button{font-size:12px}.glass .switches b{font-size:13px}
+@media(max-width:940px){.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:3px 6px}.steps button{padding:4px 0;font-size:12px}.steps button[aria-current]{border-width:2px}footer{padding:0 3vw}}
+@media(max-width:600px){.steps{grid-template-columns:repeat(3,1fr);gap:2px 7px}.steps button{font-size:12px;line-height:1.1;padding:4px 0}.arrows{display:grid;grid-template-columns:1fr 1fr}.arrows #motion{grid-column:span 2;justify-self:center}#demo{grid-template-rows:9% 1fr 15%}.stage{bottom:15%}.copy p{font-size:14px}.routing{margin:8px 0}.routing button{padding:6px 12px}.rig{transform:translateX(-50%) scale(calc(var(--size)*.82))}.copy h1{font-size:clamp(30px,8.7vw,47px)}}
+@media(max-height:540px) and (orientation:landscape){.steps{grid-template-columns:repeat(9,1fr);gap:3px}.steps button{font-size:10px}.routing{margin:3px 0}.routing button{padding:5px}.copy p{font-size:12px}.copy h1{font-size:7vh}}
+.stage .routeClip{position:absolute;top:7%;right:2%;width:43%;display:grid;gap:9px;padding:16px 20px;background:#fff9f0d9;box-shadow:0 10px 30px #67452216;border-radius:17px;animation:rise .4s ease-out;pointer-events:none}
+.routeClip b{font-size:18px;letter-spacing:-.6px}.routeClip code{font:13px monospace;animation:rise .4s .18s backwards}
+.routeClip i{height:4px;background:#dfd5cb;border-radius:3px;display:block;overflow:hidden}
+.routeClip i:before{content:"";display:block;height:100%;background:linear-gradient(90deg,#ff6307,#f48b39);transform-origin:left;animation:transfer 1.4s ease-out}
+@keyframes transfer{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:760px) and (orientation:portrait){.stage .routeClip{position:relative;top:0;right:auto;width:100%;padding:7px 10px;margin-top:10px;gap:3px}.routeClip b{font-size:13px}.routeClip code{font-size:11px}.story .copy{padding-top:1vh}}
+@media(max-height:690px) and (orientation:portrait){.stage .routeClip{display:block;background:none;padding:0;margin-top:5px;box-shadow:none}.routeClip b{display:none}.routeClip i{margin-top:4px}.story .copy h1{font-size:27px}.story .copy p{margin:4px 0}.story .tools button.pill{padding:6px 12px}.routing{margin:4px 0}.story .copy .tools{gap:6px}}
+@media(prefers-reduced-motion:reduce){.routeClip i:before{animation:none!important}}
+</style><link rel="icon" href="/lab/signal.svg"></head>
+<body class="editorial-page"><main><section id="demo" aria-label="Control Tower walkthrough">
+<header><a href="https://aixionlab.com/"><svg class="brand" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="#24211f" d="M3 88 39 9h22L25 88zm72 0L54 40l11-24 32 72z"/><circle fill="#ff6000" cx="50" cy="70" r="12"/></svg> AIXION LAB</a><nav><a href="#demo">Control Tower</a><a href="#architecture">Architecture</a><a href="#evidence">Evidence</a></nav><span class="hint">Scroll to explore ↓</span><div class="transport"><button id="play">Play tour</button><button id="manual">Try it</button></div><a class="pill" href="https://aixionlab.com/#control">Back to lab ↗</a></header>
+<canvas id="world" aria-hidden="true"></canvas><div class="floor"></div>
+<svg class="wire" aria-hidden="true" viewBox="0 0 1440 200" preserveAspectRatio="none"><defs><path id="cable" d="M-15 87 C300 127 438 174 675 142 S824 54 1048 90 S1264 146 1460 80"/><filter id="shadow"><feGaussianBlur stdDeviation="4"/></filter></defs><use href="#cable" stroke="#623616" stroke-width="7" fill="none" opacity=".35" transform="translate(5 7)" filter="url(#shadow)"/><use href="#cable" stroke="#cd4103" stroke-width="5" fill="none"/><use href="#cable" stroke="#ff7215" stroke-width="4" fill="none" transform="translate(0 -1)"/></svg>
+<div class="stage"><div class="copy" aria-live="polite"></div><div class="rig"><div class="stack" aria-hidden="true"><i></i><i></i><i></i></div><div class="ball"></div><div class="phone"><div class="screen"><div class="row status"><span>9:41</span><span>▴ ▰ 96%</span></div><div class="top row"><span><svg class="brand" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="#24211f" d="M3 88 39 9h22L25 88zm72 0L54 40l11-24 32 72z"/><circle fill="#ff6000" cx="50" cy="70" r="12"/></svg> Control Tower</span><div class="led"></div></div><div class="glass"></div><div class="home"></div></div></div></div></div>
+<footer><div class="steps" role="group" aria-label="Jump to a stage"></div><div class="arrows"><button class="next" id="motion">Ⅱ</button><button class="next" id="prev" aria-label="Previous chapter">←</button><button class="next" id="next" aria-label="Next chapter">→</button></div></footer></section>
+</main><dialog id="history" aria-labelledby="histTitle"><div class="row"><h2 id="histTitle">Session log</h2><form method="dialog"><button class="next" aria-label="Close log">×</button></form></div><p>Simulated actions · Cleared on restart</p><ol id="entries"></ol><form method="dialog"><button class="pill">Back to scene</button></form></dialog><script src="/lab/tower.js"></script><script>
+const $=s=>document.querySelector(s),names=['Connect','Monitor','Inspect','Decide','Protect','Verify','Routing','Policy','Evidence'];
+let n=0,paired=false,seen=false,choice='',blocked=false,events=[];
+const btn=(label,action,cls='tap')=>'<button class="'+cls+'" data-action="'+action+'">'+label+'</button>';
+const card=(title,sub)=>'<div class="card"><b>'+title+'</b><span>'+sub+'</span></div>';
+let retries=3,read=true,write=false,role=-1;
+const roles=['Task','Agent','Review'];
+const path=['pair','inspect','plus','minus','review','approve','protect','read','write','check','audit','6','task','agent','reviewer','7','gate','8','log'];
+function record(s){events.push(s)}
+function reset(){retries=3;read=true;write=paired=seen=blocked=open=false;choice='';events=[];role=-1;n=0;$('#history').close()}
+function showLog(){
+ const list=$('#entries');list.textContent='';
+ for(const [i,s] of events.entries()){let li=document.createElement('li');li.textContent=s;list.append(li)}
+ if(!events.length)list.textContent='No actions recorded yet.';
+ $('#history').showModal();
+}
+function go(a){
+ if(a==='log'){showLog();return}
+ if(a==='reset'){reset()}
+ else if(a==='pair'||a==='link'){
+   if(!paired){paired=true;record('Studio Mac paired')}
+   if(a==='pair')n=1;else if(n===0){n=1}
+ }else if(a==='inspect'){n=2}
+ else if(a==='plus'||a==='minus'){
+   retries=Math.max(2,Math.min(9,retries+(a==='plus'?1:-1)));
+   choice='';blocked=false;write=false;record('Proposed retries · '+retries);
+ }else if(a==='review'){n=3}
+ else if(a==='approve'||a==='deny'){
+   choice=a==='approve'?'Approved':'Denied';write=choice==='Approved';blocked=false;
+   record(choice+' · '+retries+' retries');n=3
+ }else if(a==='protect'){n=4}
+ else if(a==='read'||a==='write'){
+   if(a==='read')read=!read;else write=!write;
+   record(a.toUpperCase()+' '+((a==='read'?read:write)?'on':'off')+' · sandbox');
+ }else if(a==='check'){if(!blocked)record('billing.config blocked');blocked=true}
+ else if(a==='audit')n=5;
+ else if(['task','agent','reviewer'].includes(a)){role=['task','agent','reviewer'].indexOf(a);record('Routing · '+roles[role])}
+ else if(a==='gate'){open=!open;record('Example gate '+(open?'opened':'closed'))}
+ else n=Math.max(0,Math.min(8,Number(a)));
+ if(n===2&&!seen){record('Diff opened');seen=true}
+ render();
+ try{history.replaceState(null,'','#'+ids[n])}catch{}
+}
+const pairLogo=document.querySelector('header svg').outerHTML;
+function render(){
+ let title,body,label,action,view='',tag='',head='',alt='',second='',extra='';
+ const diff='<div class="code">checkout.ts<br><span class="del">− retries = 1</span><br><span class="add">+ retries = '+retries+'</span></div>';
+ const control=(text,a,on=false)=>btn(text,a,'chip'+(on?' on':''));
+ const knobs='<div class="switches">'+control('−','minus')+'<b>'+retries+' retries</b>'+control('+','plus')+'</div>';
+ const permissions='<div class="switches">'+control('Read '+(read?'on':'off'),'read',read)+control('Write '+(write?'on':'off'),'write',write)+'</div>';
+ switch(n){
+ case 0:title='Control <br>Tower';body='A coding agent wants to change checkout. Press the orange key or open the queue on the phone.';tag='Device pairing';head=paired?'Device paired':'Studio Mac';view='<div class="pair">'+pairLogo+'</div>'+card('Studio Mac · 04',paired?'Connected':'Simulated pairing on open');label='Open queue';action='pair';break;
+ case 1:title='One change <br>waiting';body='The checkout agent proposes a higher retry limit. Inspect the change before it goes ahead.';tag='Studio Mac · Queue';head='Agent queue';view=card('Checkout agent',choice||'Waiting for review')+card('Test runner','12 sample checks passed')+card('Docs agent','Idle');label='Inspect change';action='inspect';break;
+ case 2:title='Read the <br>diff';body='Use the − and + keys to set the proposed retry limit. Changing the value requires a fresh decision.';tag='Request / CT–042';head='One file changed';view=diff+knobs+card('12 sample checks passed','Duplicate payment test missing');label=choice?'See decision':'Review request';action='review';break;
+ case 3:title='Your <br>call';head=choice||'Allow this edit?';tag='Request / CT–042';view=diff+'<p>Only checkout.ts is in scope. No code runs.</p>';body=choice?choice+' for '+retries+' retries. Use ✓ or × to revise the simulated decision.':'Approve or deny '+retries+' retries. The tests do not cover duplicate payments.';
+ if(choice){view+='<div class="switches">'+control('✓ Approve','approve',choice==='Approved')+control('× Deny','deny',choice==='Denied')+'</div>';label='Test the boundary';action='protect'}
+ else{label='Approve edit';action='approve';alt='Deny request';second='deny'}break;
+ case 4:title=blocked?'Scope <br>protected':'A second <br>request';tag='Sandbox · checkout.ts';head=blocked?'Write blocked':'File permissions';body=blocked?'The extra file stays blocked even if you enable writes for checkout.ts.':'Toggle Read and Write for checkout.ts. Then test a request for a different file.';view=permissions+card('Within scope','checkout.ts · '+(read?'read':'no read')+' / '+(write?'write':'no write'))+card('billing.config',blocked?'Blocked · Outside scope':'New write request');label=blocked?'View audit trail':'Run policy check';action=blocked?'audit':'check';break;
+ case 5:title='Trace every <br>decision';tag='Session / Local only';head='Audit trail';body=events.length?'This session has '+events.length+' events. Open the log to see every action.':'No decisions yet. Try a control to record an action.';view=events.length?events.slice(-4).map(e=>'<div class="log">'+e+'</div>').join(''):'<p>No recorded events.</p>';label='Explore Control Core';action='6';alt='Session log';second='log';break;
+ case 6:title=['The task','The agent','The review'][role]||'Who acts?';body=['The checkout service needs a retry limit. The task names one file, checkout.ts.','The checkout agent proposes '+retries+' retries and supplies a diff for review.',choice?'The reviewer '+choice.toLowerCase()+' the proposal for '+retries+' retries.':'A reviewer checks the diff and decides whether to allow the change.'][role]||'Select Task, Agent or Review to follow the request through Control Core.';label='Explore the gate';action='7';extra='<div class="routing">'+roles.map((r,i)=>control(r,['task','agent','reviewer'][i],role===i)).join('')+'</div>';break;
+ case 7:title=open?'One file <br>allowed':'The gate <br>is closed';body=open?'The example gate lets checkout.ts pass. Flip Write again to close it.':'Flip the Write switch to let one file pass through this example gate.';label=open?'Close the gate':'Allow one file';action='gate';alt='See evidence';second='8';break;
+ case 8:title='What remains?';body='The session log tracks your simulated actions. The Android MVP has audit history. A verified end-to-end trace is still in development.';label='Session log';action='log';alt='Restart demo';second='reset';break
+ }
+ const same=document.body.dataset.chapter===String(n);document.body.dataset.chapter=n;
+ const enter=same?'':'enter';
+ $('.copy').innerHTML='<div class="'+enter+'"><small>Control Tower · Simulation</small><h1>'+title.replace('?','')+'<em>'+(title.endsWith('?')?'?':'.')+'</em></h1><p>'+body+'</p>'+extra+'<div class="tools">'+btn(label+' <b>→</b>',action,'pill')+(alt?btn(alt,second,'secondary'):'')+'</div></div>';
+ if(n<6)$('.glass').innerHTML='<div class="'+enter+'"><div class="mono">'+tag+'</div><h3>'+head+'</h3>'+view+'</div><div class="bottom">'+btn(label,action,n===3&&alt?'tap yes':'tap')+(alt?btn(alt,second,'tap no'):'')+'</div>';
+ const oldClip=$('.routeClip');if(oldClip)oldClip.remove();
+ if(n===6&&role>=0){
+   const clip=document.createElement('div');clip.className='routeClip';clip.setAttribute('role','status');
+   const rows=[['Task assigned','CT–042 → checkout.ts'],['Agent proposes an edit','retries = 1 → '+retries],['Human review',choice||'Waiting for a decision']];
+   clip.innerHTML='<b>'+rows[role][0]+'</b><code>'+rows[role][1]+'</code><i></i>';$('.stage').append(clip)
+ }
+ $('.rig').style.setProperty('--angle',([-14,-8,-3,0,-10,-5][n]||0)+'deg');
+ document.querySelectorAll('.steps button').forEach((b,i)=>{if(i===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ paint();
+}
+$('.steps').innerHTML=names.map((x,i)=>btn(x,''+i,'stageBtn')).join('');
+document.addEventListener('tableaction',e=>{takeOver();go(e.detail==='review'?'reviewer':e.detail)});
+let mode='manual',index=0,timer,started,left=3600;
+function sync(){
+  $('#play').textContent=mode==='play'?'Ⅱ Pause tour':mode==='pause'?'▶ Resume':mode==='end'?'↻ Replay':'▶ Play tour';
+  $('#demo').toggleAttribute('data-tour', mode==='play');
+  $('.copy').setAttribute('aria-live',mode==='play'?'off':'polite');
+}
+function tick(){
+  started=performance.now();
+  timer=setTimeout(()=>{
+    if(index===path.length){mode='end';sync();return}
+    go(path[index++]);if(index===path.length){mode='end';sync();return}left=3600;tick();
+  },left)
+}
+function pause(){
+  if(mode!=='play')return;
+  clearTimeout(timer);left=Math.max(1,left-(performance.now()-started));mode='pause';sync()
+}
+function takeOver(){clearTimeout(timer);mode='manual';sync()}
+function play(){
+  if(mode==='play'){pause();return}
+  if(mode!=='pause'){index=0;left=3600;go('reset')}
+  mode='play';sync();tick()
+}
+$('#play').onclick=play;
+$('#manual').textContent='Restart';$('#manual').onclick=()=>{takeOver();go('reset');$('.copy button').focus({preventScroll:true})};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+document.addEventListener('keydown',e=>{if(e.key==='Tab')pause()});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('[data-action]'))pause()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;takeOver();let device=b.closest('.glass'),track=b.closest('.steps');go(b.dataset.action);if(device&&$('.glass [data-action="'+b.dataset.action+'"]')){$('.glass [data-action="'+b.dataset.action+'"]').focus({preventScroll:true});return}try{history.replaceState(null,'','#'+ids[n])}catch{}if(!track&&!$("#history").open)(device&&n<6?$('.glass button'):$('.copy button')).focus({preventScroll:true});});
+const ids=['demo','monitor','inspect','decide','protect','verify','architecture','capabilities','evidence'];
+const aliases={overview:6,'system-current-state':6,'page-content':6,engineering:6,mvp:7,roadmap:8};
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let freeze=motion.matches,open=false,scene=()=>{},swipe,lastWheel=-1000;
+function fit(){
+ const mobile=innerWidth<=760&&innerHeight>innerWidth;
+ const top=$('.copy').offsetHeight+7;
+ const h=mobile?innerHeight*.79-top:innerHeight*.69;
+ $('#demo').style.setProperty('--size',Math.min(1.12,h/526,innerWidth*(mobile?.85:.39)/260));
+ $('#demo').style.setProperty('--top',top+'px')
+}
+function paint(){
+ document.body.classList.toggle('story',n>=6);
+ document.body.classList.toggle('still',freeze);
+ $('#motion').textContent=freeze?'▷':'Ⅱ';
+ $('#motion').ariaLabel=freeze?'Enable scene motion':'Pause scene motion';
+ scene(n,freeze);fit();
+}
+function jump(i){
+ takeOver();go(String(Math.min(8,Math.max(0,i))));
+ try{history.replaceState(null,'','#'+ids[n])}catch{}
+}
+function step(d){if(!$('#history').open)jump(n+d)}
+function route(){
+ const k=location.hash.slice(1),i=ids.indexOf(k);
+ if(i>=0||Object.hasOwn(aliases,k)){takeOver();n=i>=0?i:aliases[k];render()}
+}
+window.addEventListener('hashchange',route);
+addEventListener('resize',fit);
+document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{e.preventDefault();jump(ids.indexOf(a.hash.slice(1)))});
+$('#motion').onclick=()=>{freeze=!freeze;if(freeze)pause();paint()};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+let consumed=false,delta=0,lastStep=-1500;
+addEventListener('wheel',e=>{
+ if(e.ctrlKey||$('#history').open||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+ e.preventDefault();let t=performance.now();
+ if(t-lastWheel>245){consumed=false;delta=0}
+ lastWheel=t;
+ if(consumed||t-lastStep<1100)return;
+ delta+=e.deltaY*(e.deltaMode===1?18:e.deltaMode===2?500:1);
+ if(Math.abs(delta)<42)return;
+ consumed=true;lastStep=t;step(Math.sign(delta));
+},{passive:false});
+addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,PageDown:1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];if(d&&!$('#history').open&&!e.repeat&&!e.metaKey&&!e.altKey){e.preventDefault();step(d)}});
+addEventListener('touchstart',e=>{swipe=e.touches.length===1?e.touches[0].clientY:null},{passive:true});
+addEventListener('touchend',e=>{if(swipe==null)return;const d=swipe-e.changedTouches[0].clientY;swipe=null;if(Math.abs(d)>42)step(Math.sign(d))});
+try{scene=window.initTower(()=>({choice,open,role,read,write,paired}));document.body.classList.add('three')}catch(err){console.warn(err);$('#world').hidden=true}
+render();route();sync();
+</script></body></html>
