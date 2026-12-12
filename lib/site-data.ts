@@ -75,6 +75,25 @@ export const systems: SystemRecord[] = [
 ];
 
 export const researchNotes = [
+{
+  "slug": "breakouts-and-hindsight",
+  "title": "Could we identify the move in advance?",
+  "domain": "Strategy research",
+  "question": "Did the tested breakout rules reliably capture the moves visible in hindsight?",
+  "state": "REJECTED",
+  "stateReason": "We rejected the baseline rules after costs. A retest variant failed to hold up across periods.",
+  "accent": "peach"
+},
+{
+  "slug": "opening-move-giveback",
+  "title": "What did the winners hide?",
+  "domain": "Strategy research",
+  "question": "Did protecting a gain make the entire opening rule viable?",
+  "state": "REJECTED",
+  "stateReason": "The revised exit protected more early gains. The full sample still lost ground.",
+  "accent": "peach"
+},
+
   {
     slug: "opening-session-market-structure",
     title: "Opening-session market structure",
