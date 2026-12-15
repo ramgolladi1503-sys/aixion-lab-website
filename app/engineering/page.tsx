@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import styles from "./showcase.module.css";
 import FailureLab from "./failure-lab";
+import QualityAtlas from "./quality-atlas";
 
 export const metadata: Metadata = { title: "Engineering", description: "Quality architecture, failure demonstrations and engineering evidence.", robots: { index: false, follow: false } };
 
@@ -16,6 +17,7 @@ export default function EngineeringPage() {
     <h1>Built to withstand failure.</h1>
     <p>Explore the quality architecture behind applied engineering systems. This preview describes intended case-study scope; evidence verification is pending.</p>
     <h2>Quality architecture</h2>
+    <QualityAtlas />
     <div className={styles.grid}>{cases.map(item => <details key={item.name} className={styles.panel}><summary>{item.name} — {item.scope}</summary><p>{item.detail}</p><p>Evidence status: pending audit.</p></details>)}</div>
     <h2>Failure lab</h2>
     <FailureLab />
